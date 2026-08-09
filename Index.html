@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Old Kapda — पुराने कपड़ों के बदले Handloom Items</title>
+<link rel="icon" href="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500..800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF9F4; --card:#FFFFFF; --primary:#C96B34; --secondary:#8A5A3C;
+    --accent:#F7C66B; --text:#2E1D14; --grey:#6E6E6E; --border:#F1E2D3;
+    --success:#4CAF50; --warning:#FFC107; --danger:#E53935;
+    --olive:#7C8B5A; --denim:#4C6E8C; --clay:#C1502E;
+    --radius:18px; --shadow:0 8px 24px rgba(46,29,20,0.08);
+    --font-display:'Fraunces','Noto Sans Devanagari',serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+    -webkit-font-smoothing:antialiased; font-size:15px;
+  }
+  .hidden{display:none !important;}
+  img{max-width:100%;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  /* ===================================================================
+     LANDING / HOMEPAGE
+     =================================================================== */
+  #landingScreen{ position:relative; overflow:hidden; background:#FFF9F4; }
+  .nav-wrap{ position:absolute; top:0; left:0; right:0; z-index:50; padding:16px clamp(14px,4vw,32px) 0; }
+  .nav-top{
+    position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    max-width:1180px; margin:0 auto; padding:10px 12px 10px clamp(14px,2vw,20px);
+    background:rgba(255,249,244,0.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.6); border-radius:999px; box-shadow:0 8px 28px rgba(46,29,20,0.12);
+  }
+  .nav-brand{ display:flex; align-items:center; gap:10px; }
+  .nav-brand img{ width:38px; height:38px; border-radius:12px; box-shadow:0 4px 12px rgba(201,107,52,0.25); }
+  .nav-brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+  .nav-brand span{ font-family:var(--font-display); font-weight:700; font-size:18px; letter-spacing:-0.3px; }
+  .nav-brand small{ font-size:10px; color:var(--grey); font-weight:600; letter-spacing:.2px; }
+  .nav-menu{ display:flex; align-items:center; gap:6px; }
+  .nav-menu a{
+    color:var(--secondary); text-decoration:none; font-size:13.5px; font-weight:600; padding:9px 14px;
+    border-radius:999px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-menu a.active-link{ color:var(--primary); }
+  .nav-menu a:hover{ background:rgba(201,107,52,0.1); color:var(--primary); }
+  .nav-cta{
+    padding:10px 20px; border-radius:999px; border:none; background:var(--primary);
+    color:#fff; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 8px 18px rgba(201,107,52,0.3);
+    white-space:nowrap; display:flex; align-items:center; gap:6px;
+  }
+  @media (max-width:980px){ .nav-menu{ display:none; } }
+  @media (max-width:420px){
+    .nav-brand-text small{ display:none; }
+    .nav-brand img{ width:32px; height:32px; }
+    .nav-cta{ padding:9px 13px; font-size:12px; }
+    .nav-top{ padding:8px 8px 8px 14px; gap:8px; }
+  }
+  .hero-full{
+    position:relative; z-index:1; overflow:hidden;
+    min-height:min(94vh,820px);
+    background:radial-gradient(120% 100% at 70% 30%, #FBE4C6 0%, #F6D5AC 55%, #F0C68F 100%);
+  }
+  .hero-media{ position:absolute; inset:0; z-index:0; }
+  .hero-media img{ width:100%; height:100%; display:block; object-fit:cover; object-position:center 58%; }
+  .hero-full::after{
+    content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(180deg, rgba(46,29,20,0.10) 0%, rgba(46,29,20,0) 16%, rgba(46,29,20,0) 82%, rgba(46,29,20,0.22) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:3; max-width:1200px; margin:0 auto; width:100%;
+    padding:clamp(100px,14vw,140px) clamp(20px,5vw,56px) clamp(60px,9vw,90px);
+  }
+  .hero-text{ max-width:540px; position:relative; }
+  .hero-text::before{
+    content:''; position:absolute; z-index:-1; top:-24px; left:-28px; right:-40px; bottom:-24px;
+    background:linear-gradient(100deg, rgba(255,249,244,0.96) 0%, rgba(255,249,244,0.94) 55%, rgba(255,249,244,0.6) 82%, rgba(255,249,244,0) 100%);
+    border-radius:24px;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.6px;
+    color:var(--secondary); background:rgba(255,255,255,0.75); padding:7px 14px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero-eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--primary); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.4; transform:scale(1.4);} }
+  .hero-full h1{
+    font-family:var(--font-display); font-size:clamp(32px,5vw,54px); line-height:1.08; font-weight:700;
+    margin:0 0 18px; letter-spacing:-1px; color:var(--text);
+  }
+  .hero-full h1 em{ font-style:normal; color:var(--primary); position:relative; white-space:nowrap; }
+  .hero-full h1 em svg{ position:absolute; left:0; bottom:-6px; width:100%; height:14px; }
+  .hero-full p.lead{ font-size:clamp(15px,1.9vw,17.5px); color:var(--text); opacity:0.78; max-width:460px; margin:0 0 30px; line-height:1.6; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-hero{
+    display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:16px; font-weight:700; font-size:15px;
+    cursor:pointer; border:none; transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-hero:hover{ transform:translateY(-2px); }
+  .btn-hero.primary{ background:var(--primary); color:#fff; box-shadow:0 10px 24px rgba(201,107,52,0.35); }
+  .btn-hero.ghost{ background:rgba(255,255,255,0.85); color:var(--secondary); border:1.5px solid rgba(255,255,255,0.9); }
+  .float-item{
+    position:absolute; background:rgba(255,255,255,0.95); backdrop-filter:blur(6px); border-radius:12px;
+    box-shadow:0 10px 22px rgba(46,29,20,0.18); padding:9px 14px;
+    font-size:12.5px; font-weight:700; color:var(--secondary); display:flex; align-items:center; gap:6px;
+    animation:orbit 6s ease-in-out infinite; z-index:3;
+  }
+  .float-item.i1{ top:30%; left:56%; animation-delay:0s; }
+  .float-item.i2{ top:17%; right:16%; animation-delay:1.4s; }
+  .float-item.i3{ top:56%; left:51%; animation-delay:2.8s; }
+  .float-item.i4{ bottom:20%; right:15%; animation-delay:4.2s; }
+  .float-badge{
+    position:absolute; bottom:6%; right:9%; background:#fff; border-radius:14px; box-shadow:var(--shadow);
+    padding:10px 16px; font-size:12px; font-weight:700; color:var(--olive); display:flex; align-items:center; gap:6px;
+    animation:orbit 6s ease-in-out infinite; animation-delay:2s; z-index:3; max-width:230px;
+  }
+  @keyframes orbit{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-12px) rotate(-2deg); } }
+  .hero-stats{
+    position:relative; z-index:3; display:flex; gap:0; margin-top:38px; flex-wrap:wrap;
+    background:rgba(255,255,255,0.85); backdrop-filter:blur(10px); border-radius:18px; padding:18px 22px;
+    box-shadow:0 10px 26px rgba(46,29,20,0.1); width:fit-content; max-width:100%;
+  }
+  .hero-stats div{ padding:0 22px; border-right:1px solid rgba(46,29,20,0.1); }
+  .hero-stats div:last-child{ border-right:none; }
+  .hero-stats .n{ font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--text); }
+  .hero-stats .l{ font-size:11px; color:var(--grey); text-transform:uppercase; letter-spacing:.4px; }
+  .scroll-cue{ position:absolute; left:50%; transform:translateX(-50%); bottom:14px; z-index:3; text-align:center; color:#fff; font-size:12px; text-shadow:0 2px 6px rgba(0,0,0,0.35); }
+  .scroll-cue .chevron{ display:inline-block; animation:bounce 1.8s ease-in-out infinite; margin-top:4px; }
+  @keyframes bounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
+  .section{ position:relative; z-index:2; max-width:1200px; margin:0 auto; padding:clamp(40px,7vw,70px) clamp(20px,5vw,56px); }
+  .section-head{ margin-bottom:36px; max-width:560px; }
+  .section-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--primary); margin-bottom:8px; }
+  .section-head h2{ font-family:var(--font-display); font-size:clamp(24px,3.4vw,34px); margin:0 0 10px; letter-spacing:-0.5px; }
+  .section-head p{ color:var(--grey); margin:0; line-height:1.6; }
+  .swap-strip{ display:flex; align-items:center; justify-content:center; gap:18px; margin:38px 0 6px; flex-wrap:wrap; }
+  .swap-chip{
+    background:#fff; border:1.5px solid var(--border); border-radius:14px; padding:10px 18px; font-weight:600; font-size:13.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .swap-arrow{ font-size:20px; color:var(--primary); }
+  .items-showcase{ display:flex; gap:14px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .items-showcase::-webkit-scrollbar{ height:6px; }
+  .items-showcase::-webkit-scrollbar-thumb{ background:var(--border); border-radius:10px; }
+  .item-card{
+    flex:0 0 150px; scroll-snap-align:start; background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:20px 16px; text-align:center; transition:transform .2s ease;
+  }
+  .item-card:hover{ transform:translateY(-4px) rotate(-1deg); }
+  .item-card .ic{ font-size:32px; display:block; margin-bottom:10px; }
+  .item-card .it{ font-weight:700; font-size:13.5px; }
+  .item-card .item-photo{ width:100%; height:90px; object-fit:cover; border-radius:12px; margin-bottom:10px; }
+  .items-fallback-text{
+    background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px 24px;
+    color:var(--secondary); line-height:1.7; font-size:14.5px; max-width:640px; margin:0 auto;
+  }
+  .aw-hero-preview{ width:100%; max-height:220px; object-fit:cover; border-radius:14px; border:1px solid var(--border); margin-bottom:14px; background:var(--bg); }
+  .aw-item-row{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .aw-item-row:last-child{ border-bottom:none; }
+  .aw-item-row img{ width:48px; height:48px; object-fit:cover; border-radius:10px; flex:0 0 auto; }
+  .aw-item-row .awi-name{ flex:1; font-weight:600; font-size:14px; }
+  .aw-item-row .awi-remove{ background:none; border:none; color:var(--danger); font-size:18px; cursor:pointer; padding:4px 8px; }
+  .cta-band{
+    background:linear-gradient(135deg,var(--secondary),var(--primary)); border-radius:28px; color:#fff;
+    padding:clamp(30px,6vw,52px); display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  }
+  .cta-band h3{ font-family:var(--font-display); font-size:clamp(20px,3vw,28px); margin:0 0 6px; }
+  .cta-band p{ margin:0; opacity:.9; font-size:14px; max-width:420px; }
+  .cta-band .btn-hero{ background:#fff; color:var(--primary); }
+  .about-teaser-card{
+    display:flex; align-items:center; gap:22px; background:var(--card); border:1px solid var(--border);
+    border-radius:24px; padding:clamp(20px,4vw,34px); box-shadow:var(--shadow); cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .about-teaser-card:hover{ transform:translateY(-4px); box-shadow:0 16px 36px rgba(46,29,20,0.14); border-color:var(--primary); }
+  .about-teaser-img{
+    flex-shrink:0; width:74px; height:74px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    font-size:32px; background:linear-gradient(135deg,var(--accent),var(--primary)); color:#fff;
+  }
+  .about-teaser-text{ flex:1; }
+  .about-teaser-text h2{ font-family:var(--font-display); font-size:clamp(20px,3vw,28px); margin:2px 0 8px; letter-spacing:-0.4px; }
+  .about-teaser-text p{ margin:0; color:var(--grey); font-size:13.5px; line-height:1.55; max-width:560px; }
+  .about-teaser-arrow{
+    flex-shrink:0; width:44px; height:44px; border-radius:50%; background:var(--bg); border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--primary); font-weight:700;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .about-teaser-card:hover .about-teaser-arrow{ background:var(--primary); color:#fff; transform:translateX(4px); }
+  @media (max-width:640px){ .about-teaser-card{ flex-wrap:wrap; } .about-teaser-arrow{ display:none; } }
+  .about-modal{ position:fixed; inset:0; z-index:200; }
+  .about-modal-backdrop{ position:absolute; inset:0; background:rgba(46,29,20,0.55); backdrop-filter:blur(2px); }
+  .about-modal-card{
+    position:relative; z-index:2; max-width:900px; margin:clamp(16px,4vh,50px) auto; height:calc(100% - clamp(32px,8vh,100px));
+    background:var(--bg); border-radius:26px; overflow-y:auto; overflow-x:hidden; box-shadow:0 30px 70px rgba(0,0,0,0.35);
+    animation:aboutIn .25s ease both;
+  }
+  @keyframes aboutIn{ from{ opacity:0; transform:translateY(18px) scale(0.98);} to{ opacity:1; transform:translateY(0) scale(1);} }
+  .about-close{
+    position:sticky; top:16px; margin:16px 16px -44px auto; float:right; z-index:5; width:38px; height:38px; border-radius:50%;
+    border:none; background:rgba(255,255,255,0.9); color:var(--text); font-size:16px; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,0.2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .about-hero{
+    background:linear-gradient(135deg,var(--secondary),var(--primary)); color:#fff; border-radius:26px 26px 0 0;
+    padding:clamp(36px,7vw,56px) clamp(24px,6vw,48px) clamp(28px,5vw,40px);
+  }
+  .about-hero h1{ font-family:var(--font-display); font-size:clamp(24px,4.4vw,38px); margin:10px 0 14px; letter-spacing:-0.6px; line-height:1.15; }
+  .about-hero p{ margin:0; opacity:.92; font-size:14.5px; line-height:1.65; max-width:640px; }
+  .about-body{ padding:clamp(24px,5vw,44px); }
+  .about-lede{ color:var(--text); opacity:0.85; font-size:14.5px; line-height:1.7; margin:0 0 16px; }
+  .about-quote{
+    font-family:var(--font-display); font-size:clamp(17px,2.4vw,21px); color:var(--primary); font-weight:600;
+    border-left:4px solid var(--accent); padding:4px 0 4px 18px; margin:26px 0 30px;
+  }
+  .about-grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px; }
+  .about-box{ background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; }
+  .about-box-icon{ font-size:26px; margin-bottom:10px; }
+  .about-box h4{ margin:0 0 8px; font-size:15.5px; font-weight:700; }
+  .about-box p{ margin:0; color:var(--grey); font-size:13.5px; line-height:1.6; }
+  .about-h3{ font-family:var(--font-display); font-size:clamp(17px,2.4vw,21px); margin:34px 0 16px; letter-spacing:-0.3px; }
+  .about-tags{ display:flex; flex-wrap:wrap; gap:10px; }
+  .about-tag{ background:var(--card); border:1.5px solid var(--border); border-radius:999px; padding:9px 16px; font-size:13.5px; font-weight:600; color:var(--secondary); }
+  .about-grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .about-feature{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; font-size:13px; font-weight:600; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+  .about-feature span{ line-height:1.4; }
+  .about-visit-card{ background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; }
+  .about-visit-card h4{ margin:0 0 6px; font-size:14px; font-weight:700; }
+  .about-visit-card p{ margin:0; color:var(--grey); font-size:13px; line-height:1.55; }
+  .about-footer-tag{ text-align:center; margin-top:36px; padding:18px; border-radius:14px; background:linear-gradient(135deg,#FFF3E4,#FFE8CE); color:var(--secondary); font-weight:700; font-size:14px; }
+  @media (max-width:640px){ .about-modal-card{ margin:0; border-radius:0; height:100%; } .about-hero{ border-radius:0; } .about-grid-2, .about-grid-3{ grid-template-columns:1fr; } }
+  .invoice-card{ text-align:left; }
+  .invoice-head{ display:flex; align-items:center; gap:12px; border-bottom:2px dashed var(--border); padding-bottom:16px; margin-bottom:16px; }
+  .invoice-head img{ width:46px; height:46px; border-radius:12px; flex-shrink:0; }
+  .invoice-head .iname{ font-family:var(--font-display); font-weight:700; font-size:18px; }
+  .invoice-head .itag{ font-size:11.5px; color:var(--grey); line-height:1.4; }
+  .invoice-meta{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--grey); margin-bottom:14px; flex-wrap:wrap; gap:6px; }
+  .invoice-cust{ background:var(--bg); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
+  .invoice-cust .icname{ font-weight:700; font-size:14.5px; }
+  .invoice-cust .icphone{ font-size:12.5px; color:var(--grey); margin-top:2px; overflow-wrap:anywhere; word-break:break-word; }
+  .invoice-table{ width:100%; border-collapse:collapse; margin-bottom:14px; }
+  .invoice-table td{ padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px; }
+  .invoice-total{ display:flex; justify-content:space-between; align-items:center; background:linear-gradient(135deg,#FFF3E4,#FFE8CE); border-radius:12px; padding:14px 16px; margin-bottom:14px; }
+  .invoice-total .lbl{ font-weight:700; color:var(--secondary); }
+  .invoice-total .val{ font-weight:800; font-size:20px; color:var(--primary); }
+  .invoice-items{ font-size:12.5px; color:var(--secondary); margin-bottom:14px; background:var(--bg); border-radius:10px; padding:10px 12px; overflow-wrap:anywhere; word-break:break-word; }
+  .invoice-foot{ text-align:center; font-size:11.5px; color:var(--grey); margin-top:4px; }
+  .landing-footer{ position:relative; z-index:2; text-align:center; padding:26px; color:var(--grey); font-size:12.5px; }
+  @media (max-width:900px){
+    .steps-row{ grid-template-columns:1fr; }
+    .float-item, .float-badge{ display:none; }
+    .hero-stats{ width:100%; padding:14px 10px; }
+    .hero-stats div{ padding:0 10px; flex:1; }
+    .hero-full{ display:flex; flex-direction:column; min-height:0; background:var(--bg); }
+    .hero-media{ position:relative; inset:auto; width:100%; aspect-ratio:3/2; background:#F6D5AC; }
+    .hero-media img{ object-fit:cover; object-position:center 42%; }
+    .hero-full::after{ display:none; }
+    .hero-text::before{ display:none; }
+    .hero-inner{ padding:26px 20px 44px; }
+    .hero-text{ max-width:none; }
+    .scroll-cue{ display:none; }
+  }
+  @media (max-width:520px){ .cta-band{ flex-direction:column; text-align:center; } }
+  /* ---------- Auth screens (role pick / admin / franchise) ---------- */
+  .auth-wrap{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(160deg,#FFF9F4 0%,#FDEBD9 100%); }
+  .auth-card{
+    background:var(--card); border-radius:24px; box-shadow:var(--shadow);
+    padding:clamp(24px,6vw,40px) clamp(20px,5vw,32px); width:100%; max-width:400px; text-align:center;
+    border:1px solid var(--border); animation:cardIn .4s ease both;
+  }
+  @keyframes cardIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+  .auth-card h1{font-size:clamp(22px,5vw,26px); font-weight:800; margin:8px 0 4px; letter-spacing:-0.5px;}
+  .auth-card p{color:var(--grey); font-size:14px; margin-top:0; margin-bottom:24px;}
+  .brand-badge{ width:56px;height:56px;border-radius:16px; display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;color:#fff;font-weight:800; overflow:hidden; box-shadow:0 6px 16px rgba(201,107,52,0.3); }
+  .brand-badge img{ width:100%; height:100%; object-fit:cover; }
+  .role-btn{ display:flex; align-items:center; gap:14px; text-align:left; padding:18px; border-radius:16px; border:1.5px solid var(--border); background:#fff; cursor:pointer; margin-bottom:14px; transition:all .15s ease; }
+  .role-btn:hover{ border-color:var(--primary); box-shadow:0 4px 14px rgba(201,107,52,0.15); transform:translateY(-2px); }
+  .role-btn .emoji{ font-size:28px; }
+  .role-btn .rb-title{ font-weight:700; font-size:15px; }
+  .role-btn .rb-sub{ font-size:12px; color:var(--grey); }
+  .back-link{ display:inline-block; margin-top:16px; font-size:13px; color:var(--grey); cursor:pointer; text-decoration:underline; }
+  /* ---------- Form elements ---------- */
+  input[type=text], input[type=password], input[type=number], input[type=tel], select, textarea{
+    width:100%; padding:14px 16px; border-radius:14px; border:1.5px solid var(--border);
+    font-family:inherit; font-size:16px; background:#fff; color:var(--text); margin-bottom:14px;
+    transition:border-color .15s ease; -webkit-appearance:none;
+  }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--primary); }
+  label{font-size:13px; font-weight:600; color:var(--secondary); display:block; margin-bottom:6px; text-align:left;}
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 22px; border-radius:14px; border:none; font-weight:700; font-size:15px; cursor:pointer; transition:transform .1s ease, box-shadow .15s ease; width:100%; min-height:48px; }
+  .btn:active{ transform:scale(0.98); }
+  .btn:disabled{ opacity:.5; cursor:not-allowed; }
+  .btn-primary{ background:var(--primary); color:#fff; box-shadow:0 6px 16px rgba(201,107,52,0.35); }
+  .btn-primary:hover{ background:#b55f2c; }
+  .btn-outline{ background:#fff; color:var(--primary); border:1.5px solid var(--primary); }
+  .btn-whatsapp{ background:#25D366; color:#fff; box-shadow:0 6px 16px rgba(37,211,102,0.35); }
+  .btn-danger{ background:var(--danger); color:#fff; }
+  .btn-sm{ padding:10px 16px; font-size:13px; min-height:40px; width:auto; }
+  .error-msg{ color:var(--danger); font-size:13px; margin:-6px 0 14px; min-height:16px; text-align:left; }
+  /* ---------- App shell ---------- */
+  #adminApp, #franchiseApp{ display:flex; min-height:100vh; }
+  .sidebar{
+    width:220px; background:#2E1D14; color:#fff; padding:24px 14px; flex-shrink:0;
+    display:flex; flex-direction:column; position:fixed; top:0; left:0; bottom:0; z-index:60;
+    transform:translateX(-100%); transition:transform .25s ease; overflow-y:auto;
+  }
+  .sidebar.open{ transform:translateX(0); }
+  .sidebar .logo{ font-size:18px; font-weight:800; padding:4px 10px 24px; letter-spacing:-0.5px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .sidebar .logo img{ width:26px; height:26px; border-radius:8px; }
+  .sidebar .logo span{ color:var(--accent); }
+  .sidebar-close{ display:none; background:none; border:none; color:#fff; font-size:20px; cursor:pointer; }
+  .nav-item{ padding:14px 14px; border-radius:12px; margin-bottom:6px; cursor:pointer; font-size:14px; font-weight:500; color:#E8D8C8; transition:background .15s ease; min-height:44px; display:flex; align-items:center; }
+  .nav-item:hover{ background:rgba(255,255,255,0.06); }
+  .nav-item.active{ background:var(--primary); color:#fff; font-weight:600; }
+  .sidebar-footer{ margin-top:auto; padding:12px; font-size:13px; color:#cbb6a6; cursor:pointer; }
+  .sidebar-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:55; display:none; }
+  .sidebar-overlay.show{ display:block; }
+  .mobile-topbar{ display:none; position:sticky; top:0; z-index:40; background:var(--bg); border-bottom:1px solid var(--border); padding:14px 16px; align-items:center; gap:12px; }
+  .hamburger{ background:none; border:none; font-size:22px; cursor:pointer; color:var(--text); padding:4px 8px; }
+  .mobile-topbar .mt-title{ font-weight:800; font-size:16px; }
+  .main{ flex:1; padding:32px 40px; max-width:1100px; margin-left:220px; width:100%; }
+  .page-title{ font-size:clamp(20px,4vw,26px); font-weight:800; margin:0 0 4px; }
+  .page-sub{ color:var(--grey); font-size:13.5px; margin:0 0 24px; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+  .stat-grid-auto{ display:grid; grid-template-columns:repeat(auto-fit, minmax(110px,1fr)); gap:12px; margin-bottom:20px; }
+  .stat-card{ background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); border:1px solid var(--border); }
+  .stat-card .num{ font-size:clamp(18px,3vw,24px); font-weight:800; color:var(--primary); }
+  .stat-card .lbl{ font-size:11.5px; color:var(--grey); font-weight:600; text-transform:uppercase; letter-spacing:.4px; }
+  .card{ background:var(--card); border-radius:var(--radius); padding:clamp(16px,4vw,26px); box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:20px; }
+  .card h3{ margin:0 0 16px; font-size:16px; font-weight:700; }
+  .row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .row > *{ flex:1; min-width:140px; }
+  .chip-group{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip{ padding:10px 16px; border-radius:999px; border:1.5px solid var(--border); background:#fff; font-size:13px; font-weight:600; cursor:pointer; color:var(--text); transition:all .12s ease; min-height:40px; display:flex; align-items:center; }
+  .chip.selected{ background:var(--primary); color:#fff; border-color:var(--primary); }
+  .amount-box{ background:linear-gradient(135deg,#FFF3E4,#FFE8CE); border-radius:16px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border:1px solid var(--accent); flex-wrap:wrap; gap:8px; }
+  .amount-box .lbl{ font-size:13px; color:var(--secondary); font-weight:600; }
+  .amount-box .val{ font-size:clamp(22px,5vw,28px); font-weight:800; color:var(--primary); }
+  .table-wrap{ width:100%; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{ text-align:left; padding:10px 12px; color:var(--secondary); font-weight:700; border-bottom:2px solid var(--border); font-size:11.5px; text-transform:uppercase; letter-spacing:.3px; }
+  td{ padding:12px; border-bottom:1px solid var(--border); overflow-wrap:anywhere; word-break:break-word; }
+  tr:hover td{ background:#FFF9F4; }
+  .code-pill{ background:var(--border); color:var(--secondary); padding:3px 10px; border-radius:8px; font-weight:700; font-size:12px; white-space:nowrap; }
+  .status-pill{ padding:3px 10px; border-radius:8px; font-weight:700; font-size:11.5px; white-space:nowrap; }
+  .status-pill.on{ background:#E9F7EC; color:var(--success); }
+  .status-pill.off{ background:#FCEBEA; color:var(--danger); }
+  .link-a{ color:var(--primary); font-weight:600; text-decoration:none; }
+  @media (max-width:640px){
+    .table-wrap table thead{ display:none; }
+    .table-wrap table, .table-wrap table tbody, .table-wrap table tr, .table-wrap table td{ display:block; width:100%; }
+    .table-wrap table tr{ background:#fff; border:1px solid var(--border); border-radius:14px; padding:10px 4px; margin-bottom:12px; }
+    .table-wrap table td{ display:flex; justify-content:space-between; align-items:center; gap:10px; border:none; padding:8px 12px; text-align:right; }
+    .table-wrap table td::before{ content:attr(data-label); font-weight:700; color:var(--secondary); font-size:11.5px; text-transform:uppercase; letter-spacing:.3px; text-align:left; }
+  }
+  .search-result{ background:#fff; border:1.5px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; min-height:44px; overflow-wrap:anywhere; }
+  .search-result:hover{ border-color:var(--primary); }
+  .customer-badge{ background:linear-gradient(135deg,var(--primary),var(--secondary)); color:#fff; border-radius:16px; padding:18px 22px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .customer-badge .name{ font-size:17px; font-weight:800; overflow-wrap:anywhere; }
+  .customer-badge .code{ font-size:12px; opacity:.85; }
+  .customer-badge .stats{ text-align:right; }
+  .customer-badge .stats .n{ font-size:20px; font-weight:800; }
+  .customer-badge .stats .l{ font-size:11px; opacity:.85; }
+  .toast{ position:fixed; bottom:20px; left:50%; transform:translate(-50%,10px); background:var(--text); color:#fff; padding:13px 22px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); font-size:13.5px; font-weight:600; z-index:999; opacity:0; transition:all .25s ease; pointer-events:none; max-width:90vw; text-align:center; }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .toast.success{ background:var(--success); }
+  .toast.error{ background:var(--danger); }
+  .spinner{ width:16px; height:16px; border:2.5px solid rgba(255,255,255,0.4); border-top-color:#fff; border-radius:50%; animation:spin2 .7s linear infinite; display:inline-block; }
+  @keyframes spin2{ to{ transform:rotate(360deg); } }
+  .photo-btn-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .photo-btn{ flex:1; min-width:130px; display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 14px; border-radius:14px; border:1.5px dashed var(--border); background:#fff; color:var(--secondary); font-weight:700; font-size:13.5px; cursor:pointer; min-height:52px; transition:border-color .15s ease, background .15s ease; }
+  .photo-btn:active{ background:var(--bg); }
+  .photo-btn.has-file{ border-color:var(--primary); border-style:solid; color:var(--primary); }
+  .photo-preview-card{ margin-top:4px; border:1.5px solid var(--border); border-radius:14px; padding:10px; text-align:center; position:relative; }
+  .photo-preview-card img{ max-height:180px; border-radius:10px; display:block; margin:0 auto; }
+  .photo-remove-btn{ margin-top:8px; background:none; border:none; color:var(--danger); font-weight:700; font-size:12.5px; cursor:pointer; padding:6px 10px; }
+  .autocomplete-wrap{ position:relative; }
+  .autocomplete-list{ position:absolute; left:0; right:0; top:calc(100% - 10px); z-index:30; background:#fff; border:1.5px solid var(--border); border-radius:14px; box-shadow:0 12px 28px rgba(46,29,20,0.14); max-height:230px; overflow-y:auto; padding:6px; }
+  .autocomplete-item{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; cursor:pointer; min-height:44px; }
+  .autocomplete-item:hover, .autocomplete-item:active{ background:var(--bg); }
+  .autocomplete-item .ac-name{ font-weight:700; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .autocomplete-item .ac-phone{ font-size:12px; color:var(--grey); flex-shrink:0; }
+  .items-optional-hint{ font-size:12px; color:var(--grey); margin:-10px 0 14px; }
+  @media (min-width:900px){
+    .sidebar{ transform:none; position:sticky; height:100vh; }
+    .sidebar-close, .mobile-topbar, .sidebar-overlay{ display:none !important; }
+    .main{ margin-left:0; }
+    #adminApp, #franchiseApp{ align-items:flex-start; }
+  }
+  @media (max-width:899px){
+    .mobile-topbar{ display:flex; }
+    .main{ margin-left:0; padding:20px 16px 90px; }
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+    .row{ flex-direction:column; }
+    .row > *{ min-width:0; }
+    .customer-badge{ flex-direction:column; align-items:flex-start; text-align:left; }
+    .customer-badge .stats{ text-align:left; }
+  }
+  @media (max-width:420px){ .stat-grid{ grid-template-columns:1fr 1fr; } .auth-card{ padding:24px 18px; } }
+  .hisaab-card{ border-radius:16px; padding:16px 20px; margin-bottom:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border:1.5px solid var(--warning); background:linear-gradient(135deg,#FFF8E1,#FFF3D0); }
+  .hisaab-card.is-clear{ border-color:var(--success); background:linear-gradient(135deg,#EAF7EC,#E1F3E4); }
+  .hisaab-card .hc-label{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:var(--secondary); }
+  .hisaab-card .hc-val{ font-size:clamp(20px,4vw,26px); font-weight:800; color:#B8860B; }
+  .hisaab-card.is-clear .hc-val{ color:var(--success); }
+  .hisaab-card .hc-sub{ font-size:11.5px; color:var(--grey); margin-top:2px; }
+  .settle-item-row{ display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .settle-item-row select, .settle-item-row input{ margin-bottom:0; }
+  .settle-item-row .si-name{ flex:2; min-width:130px; }
+  .settle-item-row .si-value{ flex:1; min-width:90px; }
+  .settle-item-row .si-remove{ flex:0 0 auto; background:none; border:none; color:var(--danger); font-size:18px; cursor:pointer; padding:6px 10px; }
+  .settle-diff-box{ display:flex; justify-content:space-between; align-items:center; background:var(--bg); border-radius:14px; padding:14px 18px; margin:14px 0; flex-wrap:wrap; gap:10px; border:1px solid var(--border); }
+  .settle-diff-box .sd-lbl{ font-size:12px; color:var(--grey); font-weight:600; text-transform:uppercase; letter-spacing:.3px; }
+  .settle-diff-box .sd-val{ font-size:22px; font-weight:800; color:var(--primary); }
+  .settle-diff-box.zero .sd-val{ color:var(--success); }
+  @media print{
+    body *{ visibility:hidden; }
+    #invoiceCardWrap, #invoiceCardWrap *{ visibility:visible; }
+    #invoiceCardWrap{ position:absolute; left:0; top:0; width:100%; padding:0; }
+    .about-close, .invoiceModal .about-modal-backdrop{ display:none !important; }
+  }
+</style>
+</head>
+<body>
+<!-- ===================== LANDING / HOMEPAGE ===================== -->
+<div id="landingScreen">
+  <div class="nav-wrap">
+    <div class="nav-top">
+      <div class="nav-brand">
+        <img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt="Old Kapda">
+        <div class="nav-brand-text"><span>Old Kapda</span><small>Delhi ki apni recycling dukaan</small></div>
+      </div>
+      <div class="nav-menu">
+        <a href="#landingScreen" class="active-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</a>
+        <a href="#itemsSection">What We Accept</a>
+        <a href="#impactStats">Impact</a>
+        <a href="javascript:void(0)" onclick="openAbout()">About Us</a>
+        <a href="#contactSection">Contact</a>
+      </div>
+      <button class="nav-cta" onclick="goTo('role')">👤 Login</button>
+    </div>
+  </div>
+  <div class="hero-full">
+    <div class="hero-media"><img id="heroBgImg" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110705/dsadasddasdasdsa_vo5ivh.jpg" alt="Old Kapda courtyard"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-eyebrow"><span class="dot"></span> Delhi ki apni recycling dukaan</div>
+        <h1>Purane kapdon ke badle,<br><em>Handloom Items<svg viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2 10 Q55 2 110 8 T218 6" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round"/></svg></em></h1>
+        <p class="lead">Apni purani dari, chadar, kapde tolwao aur turant blanket, carpet, paydaan jaisa naye Handloom Items le jao. Bill hamesha WhatsApp par turant mil jaata hai.</p>
+        <div class="hero-actions">
+          <button class="btn-hero primary" onclick="goTo('role')">Shuru Karo →</button>
+          <button class="btn-hero ghost" onclick="document.getElementById('itemsSection').scrollIntoView({behavior:'smooth'})">Kya Milta Hai Dekho</button>
+        </div>
+        <div class="hero-stats" id="impactStats">
+          <div><div class="n" id="landStatCustomers">–</div><div class="l">Franchises</div></div>
+          <div><div class="n" id="landStatWeight">–</div><div class="l">Kg Kapda Recycled</div></div>
+          <div><div class="n" id="landStatTxns">–</div><div class="l">Total Exchanges</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="float-item i1">🧣 Dari</div>
+    <div class="float-item i2">🛏️ Blanket</div>
+    <div class="float-item i3">🧺 Carpet</div>
+    <div class="float-item i4">🚪 Paydaan</div>
+    <div class="float-badge">🌱 Har kapda recycle, har ghar khushhaal</div>
+    <div class="scroll-cue">Neeche scroll karo<div class="chevron">⌄</div></div>
+  </div>
+  <div class="section" id="itemsSection">
+    <div class="section-head">
+      <div class="section-eyebrow">Categories</div>
+      <h2>In categories mein saman milta hai</h2>
+      <p>List badhti rehti hai — dukaan pe naya saman aata rehta hai.</p>
+    </div>
+    <div id="itemsShowcaseWrap">
+      <div class="items-fallback-text">We Purchased all Old/ Used Clothes per Kg Basis. Against the Old Cloth we gives Handloom Item Like: Dari, Bedsheet, Carpet, Dormet, Asan, Khaddar Etc..</div>
+    </div>
+  </div>
+  <div class="section" id="aboutTeaser">
+    <div class="about-teaser-card" onclick="openAbout()">
+      <div class="about-teaser-img">🧵</div>
+      <div class="about-teaser-text">
+        <div class="section-eyebrow">About Us</div>
+        <h2>Giving Old Clothes a New Purpose</h2>
+        <p>Hamara mission, vision, business hours aur poori kahani jaano — tap karo poora About Us page kholne ke liye.</p>
+      </div>
+      <div class="about-teaser-arrow">→</div>
+    </div>
+  </div>
+  <div class="section" id="joinSection">
+    <div class="cta-band">
+      <div><h3>Franchise ya Staff ho?</h3><p>Apne diye gaye login se andar jaao aur apna record manage karo.</p></div>
+      <button class="btn-hero" onclick="goTo('role')">Login →</button>
+    </div>
+  </div>
+  <div class="landing-footer" id="contactSection">Old Kapda · Delhi · पुराने कपड़ों के बदले Handloom Items</div>
+</div>
+<!-- ===================== ABOUT US ===================== -->
+<div id="aboutModal" class="about-modal hidden">
+  <div class="about-modal-backdrop" onclick="closeAbout()"></div>
+  <div class="about-modal-card">
+    <button class="about-close" onclick="closeAbout()">✕</button>
+    <div class="about-hero">
+      <div class="section-eyebrow" style="color:#fff; opacity:.9;">About Us</div>
+      <h1>Giving Old Clothes a New Purpose</h1>
+      <p>We make it easy to exchange your old clothes for useful handloom items through a simple, fair, and transparent process. Instead of letting reusable textiles go to waste, we help give them a second life while providing practical items for your home.</p>
+    </div>
+    <div class="about-body">
+      <p class="about-lede">We accept a wide range of household textiles, including Dari, Chadar, Blanket, Carpet, Paydaan, and Towel. Every exchange is handled using a transparent weight-based system, ensuring a smooth and trustworthy experience for every customer.</p>
+      <p class="about-lede">Our mission is to promote responsible textile recycling, reduce unnecessary waste, and make recycling accessible to everyone.</p>
+      <p class="about-quote">"We believe every old cloth deserves a new purpose."</p>
+      <div class="about-grid-2">
+        <div class="about-box"><div class="about-box-icon">🎯</div><h4>Our Mission</h4><p>To encourage responsible textile recycling by providing a simple, transparent, and convenient exchange service that benefits both people and the environment.</p></div>
+        <div class="about-box"><div class="about-box-icon">🔭</div><h4>Our Vision</h4><p>To build a trusted community where old clothes are recycled responsibly and transformed into useful resources instead of becoming waste.</p></div>
+      </div>
+      <h3 class="about-h3">What We Accept</h3>
+      <div class="about-tags">
+        <span class="about-tag">🧶 Dari</span><span class="about-tag">🛏️ Chadar</span><span class="about-tag">🧣 Blanket</span>
+        <span class="about-tag">🧺 Carpet</span><span class="about-tag">🚪 Paydaan</span><span class="about-tag">🧻 Towel</span>
+      </div>
+      <h3 class="about-h3">Why Choose Us?</h3>
+      <div class="about-grid-3">
+        <div class="about-feature">⚖️ <span>Transparent Weight-Based Exchange</span></div>
+        <div class="about-feature">💰 <span>Fair Pricing</span></div>
+        <div class="about-feature">✅ <span>Simple &amp; Hassle-Free Process</span></div>
+        <div class="about-feature">🌱 <span>Eco-Friendly Recycling</span></div>
+        <div class="about-feature">🏘️ <span>Trusted Local Service</span></div>
+        <div class="about-feature">😊 <span>Franchise-Friendly Experience</span></div>
+      </div>
+      <h3 class="about-h3">Visit Us</h3>
+      <div class="about-grid-3 about-visit">
+        <div class="about-visit-card"><div class="about-box-icon">📍</div><h4>Address</h4><p>D-Block, Mangolpuri, Near Police Station, Opposite Bapu Park</p></div>
+        <div class="about-visit-card"><div class="about-box-icon">🕒</div><h4>Business Hours</h4><p>11:00 AM – 7:00 PM</p></div>
+        <div class="about-visit-card"><div class="about-box-icon">📅</div><h4>Weekly Off</h4><p>Closed Every Thursday</p></div>
+      </div>
+      <div class="about-footer-tag">Old Clothes. New Purpose. Better Tomorrow. ♻️</div>
+    </div>
+  </div>
+</div>
+<!-- ===================== INVOICE / BILL ===================== -->
+<div id="invoiceModal" class="about-modal hidden">
+  <div class="about-modal-backdrop" onclick="closeInvoice()"></div>
+  <div class="about-modal-card" style="max-width:460px;">
+    <button class="about-close" onclick="closeInvoice()">✕</button>
+    <div id="invoiceCardWrap" style="padding:30px 24px 6px;"></div>
+    <div style="padding:6px 24px 28px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-whatsapp" id="btnInvoiceWhatsapp" style="flex:1;" onclick="shareInvoiceWhatsApp()">📤 WhatsApp Bhejo</button>
+      <button class="btn btn-outline" id="btnInvoiceSms" style="flex:1;" onclick="shareInvoiceSMS()">💬 SMS Bhejo</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="printInvoice()">📄 Download / Print</button>
+    </div>
+  </div>
+</div>
+<!-- ===================== BILL EDIT ===================== -->
+<div id="editBillModal" class="about-modal hidden">
+  <div class="about-modal-backdrop" onclick="closeEditBill()"></div>
+  <div class="about-modal-card" style="max-width:460px;">
+    <button class="about-close" onclick="closeEditBill()">✕</button>
+    <div style="padding:30px 24px 6px;">
+      <h3 style="margin:0 0 4px; font-family:var(--font-display); font-size:20px;">✏️ Bill Edit Karo</h3>
+      <p style="color:var(--grey); font-size:13px; margin:0 0 18px;">Bill No: <b id="ebTxnIdLabel">–</b> · <span id="ebCustLabel"></span></p>
+      <input type="hidden" id="ebTxnId">
+      <div class="row">
+        <div><label>Weight (Kg)</label><input type="number" id="ebWeight" step="0.1" oninput="calcEditBillAmount()"></div>
+        <div><label>Rate (₹ / Kg)</label><input type="number" id="ebRate" step="0.5" oninput="calcEditBillAmount()"></div>
+      </div>
+      <div class="amount-box"><div class="lbl">Naya Total</div><div class="val">₹<span id="ebAmountVal">0</span></div></div>
+      <label style="margin-top:4px;">Diya Gaya Saman</label>
+      <div class="chip-group" id="ebItemsChipGroup"></div>
+      <div class="error-msg" id="ebError"></div>
+    </div>
+    <div style="padding:6px 24px 28px;"><button class="btn btn-primary" id="ebSaveBtn" onclick="saveEditBill()">Update Karo</button></div>
+  </div>
+</div>
+<!-- ===================== CUSTOMER EDIT ===================== -->
+<div id="editCustomerModal" class="about-modal hidden">
+  <div class="about-modal-backdrop" onclick="closeEditCustomer()"></div>
+  <div class="about-modal-card" style="max-width:440px;">
+    <button class="about-close" onclick="closeEditCustomer()">✕</button>
+    <div style="padding:30px 24px 6px;">
+      <h3 style="margin:0 0 4px; font-family:var(--font-display); font-size:20px;">👤 Customer Edit Karo</h3>
+      <p style="color:var(--grey); font-size:13px; margin:0 0 18px;" id="ecCodeLabel">Code: –</p>
+      <input type="hidden" id="ecCode">
+      <label>Naam</label><input type="text" id="ecName" placeholder="Customer ka naam">
+      <label>Mobile Number <span style="color:var(--grey); font-weight:500;">(optional agar address bhara ho)</span></label>
+      <input type="tel" id="ecPhone" placeholder="10 digit mobile number">
+      <label>Address <span style="color:var(--grey); font-weight:500;">(mobile number na ho to zaroori hai)</span></label>
+      <input type="text" id="ecAddress" placeholder="Address">
+      <label>Alternate Number (optional)</label><input type="tel" id="ecAltPhone" placeholder="Dusra mobile number">
+      <div class="error-msg" id="ecError"></div>
+    </div>
+    <div style="padding:6px 24px 28px;"><button class="btn btn-primary" id="ecSaveBtn" onclick="saveEditCustomer()">Update Karo</button></div>
+  </div>
+</div>
+<!-- ===================== PAYMENT SETTLE MODAL ===================== -->
+<div id="settleModal" class="about-modal hidden">
+  <div class="about-modal-backdrop" onclick="closeSettle()"></div>
+  <div class="about-modal-card" style="max-width:500px;">
+    <button class="about-close" onclick="closeSettle()">✕</button>
+    <div style="padding:30px 24px 6px;">
+      <h3 style="margin:0 0 4px; font-family:var(--font-display); font-size:20px;">💰 Payment Clear Karo</h3>
+      <p style="color:var(--grey); font-size:13px; margin:0 0 6px;" id="stCustLabel"></p>
+      <div class="hisaab-card" style="margin-bottom:16px;"><div>
+        <div class="hc-label">⏳ Pending Amount</div>
+        <div class="hc-val" id="stPendingVal">₹0</div>
+      </div></div>
+      <label>Badle mein Diya Gaya Saman <span style="color:var(--grey); font-weight:500;">(item + uski ₹ value)</span></label>
+      <div class="items-optional-hint" style="margin:-8px 0 10px;">List mein na ho to naya item naam type karo — save hote hi khud-ba-khud items list mein bhi add ho jaayega.</div>
+      <datalist id="stItemsDatalist"></datalist>
+      <div id="stItemsWrap"></div>
+      <button class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="addSettleItemRow()">+ Item Add Karo</button>
+      <div id="stItemsNote" class="items-optional-hint" style="margin:2px 0 16px;"></div>
+      <label style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span id="stCashLabel">Cash Diya Gaya (₹)</span>
+        <button type="button" class="btn btn-outline btn-sm" style="padding:5px 12px; min-height:30px; font-size:12px;" onclick="autoFillSettleCash()">🎯 Baaki Amount Bharo</button>
+      </label>
+      <input type="number" id="stCash" value="0" step="1" oninput="recalcSettleDiff()">
+      <label style="display:flex; align-items:center; gap:8px; margin:-6px 0 14px; font-weight:500; font-size:13px; color:var(--grey); cursor:pointer;">
+        <input type="checkbox" id="stCashReceived" onchange="recalcSettleDiff()" style="width:16px; height:16px; margin:0; flex:0 0 auto;">
+        <span>💵 Ye cash customer se <b>wapas liya</b> gaya hai <span style="font-weight:400;">(jab item ki value Pending Amount se zyada ho, jaise ₹200 ka item diya lekin pending sirf ₹11 tha, to bacha ₹189 customer cash mein wapas de raha hai)</span></span>
+      </label>
+      <div class="settle-diff-box" id="stDiffBox">
+        <div><div class="sd-lbl">Item Value + Cash</div><div class="sd-val" id="stCoveredVal">₹0</div></div>
+        <div><div class="sd-lbl">Baaki Bacha (Diff)</div><div class="sd-val" id="stRemainingVal">₹0</div></div>
+      </div>
+      <div class="items-optional-hint" style="margin:-10px 0 14px;">Agar poora pending clear nahi kiya to baaki bacha amount customer ke record mein pending hi dikhta rahega.</div>
+      <label>Note <span style="color:var(--grey); font-weight:500;">(optional)</span></label>
+      <input type="text" id="stNote" placeholder="Jaise: 2 blanket + baaki cash">
+      <div class="error-msg" id="stError"></div>
+    </div>
+    <div style="padding:6px 24px 28px;"><button class="btn btn-primary" id="stSaveBtn" onclick="submitSettle()">Clear Karo</button></div>
+  </div>
+</div>
+<!-- ===================== ROLE SELECT ===================== -->
+<div id="roleScreen" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="brand-badge"><img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt="Old Kapda"></div>
+    <h1>Old Kapda</h1>
+    <p>पुराने कपड़ों के बदले Handloom Items</p>
+    <div class="role-btn" onclick="goTo('adminAuth')">
+      <div class="emoji">🗝️</div><div><div class="rb-title">Admin</div><div class="rb-sub">Sabhi franchises ka overview dekho</div></div>
+    </div>
+    <div class="role-btn" onclick="goTo('franchiseAuth')">
+      <div class="emoji">🏪</div><div><div class="rb-title">Franchise</div><div class="rb-sub">Entry karo, apne customers manage karo</div></div>
+    </div>
+    <div class="back-link" onclick="goTo('landing')">‹ Homepage par jao</div>
+  </div>
+</div>
+<!-- ===================== ADMIN LOGIN ===================== -->
+<div id="adminAuthScreen" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="brand-badge"><img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt="Old Kapda"></div>
+    <h1>Admin Login</h1><p>Sirf owner/admin ke liye</p>
+    <label>Username</label><input type="text" id="loginUser" placeholder="Username">
+    <label>Password</label><input type="password" id="loginPass" placeholder="Password">
+    <div class="error-msg" id="loginError"></div>
+    <button class="btn btn-primary" id="loginBtn" onclick="doAdminLogin()">Login</button>
+    <div class="back-link" onclick="goTo('role')">‹ Wapas jao</div>
+  </div>
+</div>
+<!-- ===================== FRANCHISE LOGIN ===================== -->
+<div id="franchiseAuthScreen" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="brand-badge"><img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt="Old Kapda"></div>
+    <h1>Franchise Login</h1><p>Ye login Admin ke diye gaye Username/Password se hi hoga</p>
+    <label>Username</label><input type="text" id="franLoginUser" placeholder="Franchise Username">
+    <label>Password</label><input type="password" id="franLoginPass" placeholder="Password">
+    <div class="error-msg" id="franLoginError"></div>
+    <button class="btn btn-primary" id="franLoginBtn" onclick="doFranchiseLogin()">Login</button>
+    <div class="back-link" onclick="goTo('role')">‹ Wapas jao</div>
+  </div>
+</div>
+<!-- ===================== ADMIN APP ===================== -->
+<div id="adminApp" class="hidden">
+  <div class="sidebar-overlay" id="adminSidebarOverlay" onclick="closeSidebar('admin')"></div>
+  <div class="sidebar" id="adminSidebar">
+    <div class="logo"><img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt=""> Old <span>Kapda</span> <button class="sidebar-close" onclick="closeSidebar('admin')">✕</button></div>
+    <div class="nav-item active" data-page="a-dashboard" onclick="showAdminPage('a-dashboard')">📊 Dashboard</div>
+    <div class="nav-item" data-page="a-lookup" onclick="showAdminPage('a-lookup')">🔍 Franchise Lookup</div>
+    <div class="nav-item" data-page="a-franchises" onclick="showAdminPage('a-franchises')">🏪 Manage Franchises</div>
+    <div class="nav-item" data-page="a-weightcalc" onclick="showAdminPage('a-weightcalc')">⚖️ Weight Calculator</div>
+    <div class="nav-item" data-page="a-items" onclick="showAdminPage('a-items')">🏷️ Manage Items</div>
+    <div class="nav-item" data-page="a-website" onclick="showAdminPage('a-website')">🌐 Website</div>
+    <div class="nav-item" data-page="a-account" onclick="showAdminPage('a-account')">🔐 Account</div>
+    <div class="sidebar-footer" onclick="doLogout()">⎋ Logout</div>
+  </div>
+  <div style="flex:1;">
+    <div class="mobile-topbar"><button class="hamburger" onclick="openSidebar('admin')">☰</button><div class="mt-title">Old Kapda Admin</div></div>
+    <div class="main">
+      <!-- ADMIN DASHBOARD -->
+      <div class="page" id="page-a-dashboard">
+        <div class="page-title">Dashboard</div>
+        <div class="page-sub">Sabhi franchises ka overview — kitni franchise hai, har franchise ke under kitne customers/records hain</div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="num" id="aStatFranchises">–</div><div class="lbl">Franchises</div></div>
+          <div class="stat-card"><div class="num" id="aStatCustomers">–</div><div class="lbl">Total Customers</div></div>
+          <div class="stat-card"><div class="num" id="aStatWeight">–</div><div class="lbl">Total Kg</div></div>
+          <div class="stat-card"><div class="num" id="aStatValue">–</div><div class="lbl">Total ₹</div></div>
+        </div>
+        <div class="hisaab-card" id="aPendingCard"><div>
+          <div class="hc-label">⏳ Sabhi Franchises Ka Total Pending</div>
+          <div class="hc-val" id="aPendingVal">–</div>
+          <div class="hc-sub" id="aSettledSub"></div>
+        </div></div>
+        <div class="card">
+          <h3>🏪 Franchise-wise Breakdown</h3>
+          <div id="aFranchiseTableWrap">Loading...</div>
+        </div>
+        <div class="card">
+          <h3>📅 Date-wise Summary (Sabhi Franchises)</h3>
+          <div class="page-sub" style="margin:-10px 0 14px;">Har date par kitni franchises active thi, kitne customers, entries, weight aur ₹ — poora data</div>
+          <div id="aDateSummaryWrap">Loading...</div>
+        </div>
+      </div>
+      <!-- ADMIN FRANCHISE LOOKUP -->
+      <div class="page hidden" id="page-a-lookup">
+        <div class="page-title">Franchise Lookup</div>
+        <div class="page-sub">Koi bhi franchise select karo — uske customers, records aur totals dekho</div>
+        <div class="card">
+          <div class="autocomplete-wrap">
+            <input type="text" id="aLookupInput" placeholder="Franchise ka naam ya username search karo..." autocomplete="off" oninput="onAdminFranchiseSearch()" onfocus="onAdminFranchiseSearch()">
+            <div id="aLookupResults" class="autocomplete-list hidden"></div>
+          </div>
+        </div>
+        <div id="aLookupDetail"></div>
+      </div>
+      <!-- ADMIN MANAGE FRANCHISES -->
+      <div class="page hidden" id="page-a-franchises">
+        <div class="page-title">Manage Franchises</div>
+        <div class="page-sub">Naya franchise banao — sirf yahin se banta hai, franchise khud sign up nahi kar sakta</div>
+        <div class="card">
+          <h3>Naya Franchise Banao</h3>
+          <div class="row">
+            <div><label>Franchise ka Naam</label><input type="text" id="nfName" placeholder="Jaise: Mangolpuri Branch"></div>
+            <div><label>Mobile Number (optional)</label><input type="tel" id="nfPhone" placeholder="10 digit mobile number"></div>
+          </div>
+          <div class="row">
+            <div><label>Login Username</label><input type="text" id="nfUsername" placeholder="Jaise: mangolpuri"></div>
+            <div><label>Login Password</label><input type="password" id="nfPassword" placeholder="Kam se kam 4 character"></div>
+          </div>
+          <div class="error-msg" id="nfError"></div>
+          <button class="btn btn-primary" id="nfSaveBtn" onclick="createFranchiseSubmit()">Franchise Banao</button>
+        </div>
+        <div class="card">
+          <h3>Sabhi Franchises</h3>
+          <div id="franchiseListWrap">Loading...</div>
+        </div>
+      </div>
+      <!-- ADMIN WEIGHT CALCULATOR -->
+      <div class="page hidden" id="page-a-weightcalc">
+        <div class="page-title">Weight Calculator</div>
+        <div class="page-sub">Quick calculation ke liye — koi record save nahi hota</div>
+        <div class="card">
+          <div class="row">
+            <div><label>Weight (Kg)</label><input type="number" id="aWcWeight" placeholder="e.g. 8.5" step="0.1" oninput="calcAdminWC()"></div>
+            <div><label>Rate (₹ / Kg)</label><input type="number" id="aWcRate" value="5" step="0.5" oninput="calcAdminWC()"></div>
+          </div>
+          <div class="amount-box"><div class="lbl">Total Value</div><div class="val">₹<span id="aWcAmountVal">0</span></div></div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('aWcWeight').value='';document.getElementById('aWcRate').value=5;calcAdminWC();">Reset</button>
+        </div>
+      </div>
+      <!-- ADMIN MANAGE ITEMS -->
+      <div class="page hidden" id="page-a-items">
+        <div class="page-title">Manage Items</div>
+        <div class="page-sub">Dropdown mein jo items dikhte hain unhe manage karo — sabhi franchises ke liye common hai</div>
+        <div class="card">
+          <div class="row"><input type="text" id="aManageNewItem" placeholder="Naya item ka naam"><button class="btn btn-primary btn-sm" onclick="addItemFromAdmin()">+ Add</button></div>
+          <div class="chip-group" id="aManageItemsChips"></div>
+        </div>
+      </div>
+      <!-- ADMIN WEBSITE -->
+      <div class="page hidden" id="page-a-website">
+        <div class="page-title">Website</div>
+        <div class="page-sub">Homepage ka background photo aur "Kya Milta Hai" wale items ki photo/naam yahan se manage karo</div>
+        <div class="card">
+          <h3>🖼️ Homepage Background Photo</h3>
+          <p class="page-sub" style="margin:-4px 0 12px;">Jo photo yahan lagaoge wahi customers ko homepage ke sabse upar dikhegi. Upload karte hi hamesha ke liye save ho jaata hai — jab chaho phir se badal sakte ho.</p>
+          <img id="awHeroPreview" class="aw-hero-preview" src="" alt="Background preview">
+          <input type="file" id="awHeroFile" accept="image/*" onchange="onHeroFileSelected(event)">
+          <div class="error-msg" id="awHeroError"></div>
+          <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="awHeroSaveBtn" onclick="document.getElementById('awHeroFile').click()">📤 Nayi Photo Upload Karo</button>
+            <button class="btn btn-outline btn-sm" onclick="resetHeroImage()">↩️ Default Photo Par Wapas Jao</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🧵 "Kya Milta Hai" Items (Photo + Naam)</h3>
+          <p class="page-sub" style="margin:-4px 0 12px;">Jab tak yahan koi item add nahi hota, homepage par sirf ek text dikhta hai. Jaise hi ek item add karoge, wo photo-card ban kar homepage par dikhne lagega.</p>
+          <div id="awItemsListWrap">Loading...</div>
+          <div class="row" style="margin-top:14px;">
+            <div><label>Item ka Naam</label><input type="text" id="awNewItemName" placeholder="Jaise: Dari"></div>
+            <div><label>Item ki Photo</label><input type="file" id="awNewItemFile" accept="image/*"></div>
+          </div>
+          <div class="error-msg" id="awItemError"></div>
+          <button class="btn btn-primary btn-sm" onclick="addHomepageItem()">+ Item Add Karo</button>
+        </div>
+      </div>
+      <!-- ADMIN ACCOUNT -->
+      <div class="page hidden" id="page-a-account">
+        <div class="page-title">Account Settings</div>
+        <div class="page-sub">Apna admin username/password badlo</div>
+        <div class="card">
+          <label>Current Password</label><input type="password" id="acCurrentPass" placeholder="Abhi ka password">
+          <label>Naya Username <span style="color:var(--grey); font-weight:500;">(khali chhodo agar badalna nahi)</span></label>
+          <input type="text" id="acNewUser" placeholder="Naya username">
+          <label>Naya Password</label><input type="password" id="acNewPass" placeholder="Naya password (min 4 char)">
+          <div class="error-msg" id="acError"></div>
+          <button class="btn btn-primary" id="acSaveBtn" onclick="saveAdminAccount()">Update Karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===================== FRANCHISE APP ===================== -->
+<div id="franchiseApp" class="hidden">
+  <div class="sidebar-overlay" id="franSidebarOverlay" onclick="closeSidebar('fran')"></div>
+  <div class="sidebar" id="franSidebar">
+    <div class="logo"><img src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png" alt=""> Old <span>Kapda</span> <button class="sidebar-close" onclick="closeSidebar('fran')">✕</button></div>
+    <div class="nav-item active" data-page="f-dashboard" onclick="showFranPage('f-dashboard')">📊 Dashboard</div>
+    <div class="nav-item" data-page="f-entry" onclick="showFranPage('f-entry')">➕ New Entry</div>
+    <div class="nav-item" data-page="f-lookup" onclick="showFranPage('f-lookup')">🔍 Customer Lookup</div>
+    <div class="nav-item" data-page="f-weightcalc" onclick="showFranPage('f-weightcalc')">⚖️ Weight Calculator</div>
+    <div class="nav-item" data-page="f-records" onclick="showFranPage('f-records')">📋 All Records</div>
+    <div class="nav-item" data-page="f-items" onclick="showFranPage('f-items')">🏷️ Manage Items</div>
+    <div class="nav-item" data-page="f-account" onclick="showFranPage('f-account')">🔐 Account</div>
+    <div class="sidebar-footer" onclick="doLogout()">⎋ Logout</div>
+  </div>
+  <div style="flex:1;">
+    <div class="mobile-topbar"><button class="hamburger" onclick="openSidebar('fran')">☰</button><div class="mt-title" id="franTopbarTitle">Old Kapda</div></div>
+    <div class="main">
+      <!-- FRANCHISE DASHBOARD -->
+      <div class="page" id="page-f-dashboard">
+        <div class="page-title" id="fDashTitle">Dashboard</div>
+        <div class="page-sub">Old Kapda — पुराने कपड़ों के बदले Handloom Items</div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="num" id="fStatCustomers">–</div><div class="lbl">Customers</div></div>
+          <div class="stat-card"><div class="num" id="fStatTxns">–</div><div class="lbl">Total Entries</div></div>
+          <div class="stat-card"><div class="num" id="fStatWeight">–</div><div class="lbl">Total Kg</div></div>
+          <div class="stat-card"><div class="num" id="fStatValue">–</div><div class="lbl">Total ₹</div></div>
+        </div>
+        <div class="hisaab-card" id="fPendingCard"><div>
+          <div class="hc-label">⏳ Total Pending</div>
+          <div class="hc-val" id="fPendingVal">–</div>
+          <div class="hc-sub" id="fSettledSub"></div>
+        </div></div>
+        <div class="card"><h3>Recent Entries</h3><div id="fRecentTableWrap">Loading...</div></div>
+        <div class="card">
+          <h3>📅 Date-wise Summary</h3>
+          <div class="page-sub" style="margin:-10px 0 14px;">Har date par kitne customers aaye, kitni entries hui, weight aur ₹</div>
+          <div id="fDateSummaryWrap">Loading...</div>
+        </div>
+      </div>
+      <!-- FRANCHISE NEW ENTRY -->
+      <div class="page hidden" id="page-f-entry">
+        <div class="page-title">New Entry</div>
+        <div class="page-sub">Customer se kapda lo, weight daalo, aur diya gaya return select karo</div>
+        <div class="card">
+          <h3>1. Customer</h3>
+          <div class="row">
+            <div class="autocomplete-wrap">
+              <label>Naam</label>
+              <input type="text" id="entryCustName" placeholder="Naam type karo ya list se choose karo" autocomplete="off" oninput="onCustDetailsChange('name')" onfocus="onCustDetailsChange('name')">
+              <div id="custNameSuggest" class="autocomplete-list hidden"></div>
+            </div>
+            <div class="autocomplete-wrap">
+              <label>Mobile Number <span style="color:var(--grey); font-weight:500;">(optional agar address bhar do)</span></label>
+              <input type="tel" id="entryCustPhone" placeholder="10 digit mobile number" inputmode="numeric" autocomplete="off" oninput="onCustDetailsChange('phone')" onfocus="onCustDetailsChange('phone')">
+              <div id="custPhoneSuggest" class="autocomplete-list hidden"></div>
+            </div>
+          </div>
+          <label>Address <span style="color:var(--grey); font-weight:500;">(mobile number na ho to ye zaroori hai)</span></label>
+          <input type="text" id="entryCustAddress" placeholder="Customer ka address">
+          <div class="items-optional-hint" style="margin-top:-8px;">Kisi customer ke paas mobile number na ho to sirf naam + address se bhi entry ho jaayegi.</div>
+          <div id="custMatchBox"></div>
+        </div>
+        <div class="card">
+          <h3>2. Weight &amp; Rate</h3>
+          <div class="row">
+            <div><label>Weight (Kg)</label><input type="number" id="entryWeight" placeholder="e.g. 8.5" step="0.1" oninput="calcAmount()"></div>
+            <div><label>Rate (₹ / Kg)</label><input type="number" id="entryRate" value="5" step="0.5" oninput="calcAmount()"></div>
+          </div>
+          <div class="amount-box"><div class="lbl">Total Value</div><div class="val">₹<span id="calcAmountVal">0</span></div></div>
+        </div>
+        <div class="card">
+          <h3>3. Diya Gaya Return <span style="color:var(--grey); font-weight:500; font-size:12.5px;">(optional)</span></h3>
+          <div class="items-optional-hint">Koi item select na karo to bhi entry save ho jayegi. Payment clear karni ho to "Customer Lookup" mein jaao.</div>
+          <div class="chip-group" id="itemsChipGroup"></div>
+          <div class="row">
+            <input type="text" id="newItemInput" placeholder="Naya item add karo...">
+            <button class="btn btn-outline btn-sm" onclick="addNewItemFromEntry()">+ Add Item</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>4. Weight Slip / Photo (optional)</h3>
+          <div class="photo-btn-row">
+            <div class="photo-btn" id="cameraBtn" onclick="document.getElementById('cameraInput').click()">📷 Camera se Click Karo<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelected(event)"></div>
+            <div class="photo-btn" id="galleryBtn" onclick="document.getElementById('galleryInput').click()">🖼️ Gallery se choose karo<input type="file" id="galleryInput" accept="image/*" class="hidden" onchange="onPhotoSelected(event)"></div>
+          </div>
+          <div id="photoPreviewWrap"></div>
+        </div>
+        <button class="btn btn-primary" id="submitEntryBtn" onclick="submitEntry()">Entry Save Karo</button>
+      </div>
+      <!-- FRANCHISE CUSTOMER LOOKUP -->
+      <div class="page hidden" id="page-f-lookup">
+        <div class="page-title">Customer Lookup</div>
+        <div class="page-sub">Naam, phone, address ya code — koi bhi keyword type karo, ya box par click/focus karke poori list browse karo</div>
+        <div class="card">
+          <div class="autocomplete-wrap">
+            <input type="text" id="lookupInput" placeholder="Naam / Phone / Address / Code se search karo..." autocomplete="off" oninput="onLookupSearch()" onfocus="onLookupSearch()">
+            <div id="lookupResults" class="autocomplete-list hidden"></div>
+          </div>
+        </div>
+        <div id="lookupDetail"></div>
+      </div>
+      <!-- FRANCHISE WEIGHT CALCULATOR -->
+      <div class="page hidden" id="page-f-weightcalc">
+        <div class="page-title">Weight Calculator</div>
+        <div class="page-sub">Quick calculation ke liye — koi record save nahi hota</div>
+        <div class="card">
+          <div class="row">
+            <div><label>Weight (Kg)</label><input type="number" id="wcWeight" placeholder="e.g. 8.5" step="0.1" oninput="calcWC()"></div>
+            <div><label>Rate (₹ / Kg)</label><input type="number" id="wcRate" value="5" step="0.5" oninput="calcWC()"></div>
+          </div>
+          <div class="amount-box"><div class="lbl">Total Value</div><div class="val">₹<span id="wcAmountVal">0</span></div></div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('wcWeight').value='';document.getElementById('wcRate').value=5;calcWC();">Reset</button>
+        </div>
+      </div>
+      <!-- FRANCHISE ALL RECORDS -->
+      <div class="page hidden" id="page-f-records">
+        <div class="page-title">All Records</div>
+        <div class="page-sub">Apni sabhi entries ki list — bill dekho, edit/delete karo, ya customer ki details bhi edit karo</div>
+        <div class="card">
+          <input type="text" id="recordsFilter" placeholder="Filter karo (naam / code / item)..." oninput="renderRecordsTable()">
+          <div id="recordsTableWrap" style="margin-top:14px;">Loading...</div>
+        </div>
+      </div>
+      <!-- FRANCHISE MANAGE ITEMS -->
+      <div class="page hidden" id="page-f-items">
+        <div class="page-title">Manage Items</div>
+        <div class="page-sub">Dropdown mein jo items dikhte hain unhe manage karo</div>
+        <div class="card">
+          <div class="row"><input type="text" id="manageNewItem" placeholder="Naya item ka naam"><button class="btn btn-primary btn-sm" onclick="addItemFromManage()">+ Add</button></div>
+          <div class="chip-group" id="manageItemsChips"></div>
+        </div>
+      </div>
+      <!-- FRANCHISE ACCOUNT -->
+      <div class="page hidden" id="page-f-account">
+        <div class="page-title">Account Settings</div>
+        <div class="page-sub">Apna login password badlo</div>
+        <div class="card">
+          <label>Current Password</label><input type="password" id="fcCurrentPass" placeholder="Abhi ka password">
+          <label>Naya Password</label><input type="password" id="fcNewPass" placeholder="Naya password (min 4 char)">
+          <div class="error-msg" id="fcError"></div>
+          <button class="btn btn-primary" id="fcSaveBtn" onclick="saveFranchiseAccount()">Update Karo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* =====================================================================
+   ⚠️ SABSE ZAROORI LINE — Apna Apps Script Web App URL yaha paste karo
+   ===================================================================== */
+const API_URL = "https://script.google.com/macros/s/AKfycbyKNHjbMf8IHnR-KFPnrMVkQ6PHe3uV9XXq6T3u8PxyXTtNF58O5qxcxkFldJFXDaL0/exec";
+const COMPANY = {
+  name: 'Old Kapda',
+  tagline: 'पुराने कपड़ों के बदले Handloom Items',
+  address: 'D-Block, Mangolpuri, Near Police Station, Opposite Bapu Park, Delhi',
+  logo: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png'
+};
+/* ============================= google.script.run SHIM ============================= */
+(function(){
+  const alreadyInsideAppsScript = (typeof google !== 'undefined' && google.script && google.script.run);
+  if (alreadyInsideAppsScript) return;
+  function callApi(fnName, args, onSuccess, onFailure){
+    if (!API_URL || API_URL.indexOf('PASTE_YOUR') === 0){
+      if (onFailure) onFailure({ message: 'API_URL set nahi hai.' });
+      return;
+    }
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn: fnName, args: args })
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.__error){ if (onFailure) onFailure({ message: data.__error }); }
+        else if (onSuccess) onSuccess(data);
+      })
+      .catch(err => { if (onFailure) onFailure({ message: err.message || String(err) }); });
+  }
+  function makeRunner(){
+    let _success = null, _failure = null;
+    const proxy = new Proxy({}, {
+      get(target, prop){
+        if (prop === 'withSuccessHandler') return (fn) => { _success = fn; return proxy; };
+        if (prop === 'withFailureHandler') return (fn) => { _failure = fn; return proxy; };
+        return (...args) => callApi(prop, args, _success, _failure);
+      }
+    });
+    return proxy;
+  }
+  window.google = window.google || {};
+  window.google.script = window.google.script || {};
+  Object.defineProperty(window.google.script, 'run', { get(){ return makeRunner(); } });
+})();
+/* ============================= LANDING PAGE STATS ============================= */
+function animateCount(el, target, suffix){
+  suffix = suffix || '';
+  const startTime = performance.now();
+  function step(now){
+    const progress = Math.min((now - startTime) / 900, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(target * eased).toLocaleString('en-IN') + suffix;
+    if(progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+(function(){
+  const elCust = document.getElementById('landStatCustomers');
+  const elWeight = document.getElementById('landStatWeight');
+  const elTxns = document.getElementById('landStatTxns');
+  const demo = { franchises: 6, totalWeight: 1240, transactions: 340 };
+  animateCount(elCust, demo.franchises);
+  animateCount(elWeight, demo.totalWeight, ' kg');
+  animateCount(elTxns, demo.transactions);
+  google.script.run.withSuccessHandler(stats=>{
+    animateCount(elCust, Number(stats.franchises) || 0);
+    animateCount(elWeight, Number(stats.totalWeight) || 0, ' kg');
+    animateCount(elTxns, Number(stats.transactions) || 0);
+  }).withFailureHandler(()=>{}).getAdminDashboardStats();
+})();
+/* ============================= HOMEPAGE WEBSITE SETTINGS (background photo + items) =============================
+   Backend se current background photo aur "Kya Milta Hai" items load karte hain. Agar backend mein
+   naye functions (getSiteSettings waghera) abhi tak deploy nahi hue, to withFailureHandler chup-chaap
+   default (hardcoded photo + text) hi dikha dega — kuch tootega nahi. */
+const DEFAULT_HERO_URL = 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786110705/dsadasddasdasdsa_vo5ivh.jpg';
+function renderHomepageItems(items){
+  const wrap = document.getElementById('itemsShowcaseWrap');
+  if(!wrap) return;
+  if(!items || !items.length){
+    wrap.innerHTML = '<div class="items-fallback-text">We Purchased all Old/ Used Clothes per Kg Basis. Against the Old Cloth we gives Handloom Item Like: Dari, Bedsheet, Carpet, Dormet, Asan, Khaddar Etc..</div>';
+    return;
+  }
+  wrap.innerHTML = '<div class="items-showcase">' + items.map(i=>
+    '<div class="item-card"><img class="item-photo" src="'+i.url+'" alt="'+(i.name||'').replace(/"/g,'&quot;')+'"><div class="it">'+(i.name||'')+'</div></div>'
+  ).join('') + '</div>';
+}
+(function(){
+  google.script.run.withSuccessHandler(settings=>{
+    if(settings && settings.heroImageUrl){ const el = document.getElementById('heroBgImg'); if(el) el.src = settings.heroImageUrl; }
+    renderHomepageItems(settings ? settings.homepageItems : []);
+  }).withFailureHandler(()=>{}).getSiteSettings();
+})();
+/* ============================= STATE ============================= */
+let selectedItems = [];
+let allItems = [];
+let photoBase64 = null;
+let photoMime = null;
+let allTxnsCache = [];
+let allCustomers = [];
+let allFranchisesCache = [];
+let myFranchiseCode = null;
+let myFranchiseName = null;
+let currentInvoiceTxn = null;
+let editBillSelectedItems = [];
+let settleItemRows = [];   // [{name, value}]
+let settleCurrentCustomer = null; // customer object jiska settlement khula hai
+let settleContext = 'fran'; // 'fran' | 'admin' — settle sirf franchise se hota hai, admin sirf viewer hai
+/* Safe data registry — table buttons ke liye */
+let __dataRegistry = {};
+let __dataRegistryCounter = 0;
+function regData(obj){ const id = 'r' + (__dataRegistryCounter++); __dataRegistry[id] = obj; return id; }
+/* ============================= SESSION (login band rehta hai jab tak khud logout na karo) =============================
+   Back button dabane ya page reload hone par bhi login bana rahe, isliye session
+   localStorage mein save hota hai — sirf "Logout" button dabane par hi clear hota hai. */
+const SESSION_KEY = 'oldkapda_session';
+function saveSession(role, data){
+  try{ localStorage.setItem(SESSION_KEY, JSON.stringify(Object.assign({ role: role }, data))); }catch(e){}
+}
+function doLogout(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  location.reload();
+}
+function trySessionRestore(){
+  let sess = null;
+  try{ sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }catch(e){ sess = null; }
+  if(!sess || !sess.role) return;
+  document.getElementById('landingScreen').classList.add('hidden');
+  if(sess.role === 'admin'){
+    document.getElementById('adminApp').classList.remove('hidden');
+    initAdminApp();
+    armBackGuard();
+  } else if(sess.role === 'franchise' && sess.code){
+    myFranchiseCode = sess.code; myFranchiseName = sess.name;
+    document.getElementById('franchiseApp').classList.remove('hidden');
+    document.getElementById('franTopbarTitle').textContent = sess.name;
+    document.getElementById('fDashTitle').textContent = 'Namaste, ' + sess.name + ' 👋';
+    initFranchiseApp();
+    armBackGuard();
+  }
+}
+/* ============================= BACK BUTTON GUARD =============================
+   Login hone ke baad phone ka "Back" button dabane se seedha app se bahar/logout
+   nahi hona chahiye. Isliye ek dummy history state push karte hain — back dabate
+   hi wahi state turant wapas push kar dete hain (taaki screen kahin na jaaye) aur
+   ek confirm poochte hain. "Haan" bolne par hi asli logout hota hai. */
+let __backGuardArmed = false;
+function armBackGuard(){
+  if(__backGuardArmed) return;
+  __backGuardArmed = true;
+  history.pushState({ oldkapdaGuard: true }, '');
+}
+function disarmBackGuard(){ __backGuardArmed = false; }
+window.addEventListener('popstate', function(){
+  if(!__backGuardArmed) return;
+  const adminVisible = !document.getElementById('adminApp').classList.contains('hidden');
+  const franVisible = !document.getElementById('franchiseApp').classList.contains('hidden');
+  if(!adminVisible && !franVisible) return;
+  history.pushState({ oldkapdaGuard: true }, '');
+  if(confirm('Kya aap logout karna chahte hain?')){
+    disarmBackGuard();
+    doLogout();
+  }
+});
+/* ============================= NAVIGATION ============================= */
+function goTo(screen){
+  ['landingScreen','roleScreen','adminAuthScreen','franchiseAuthScreen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  if(screen==='landing') document.getElementById('landingScreen').classList.remove('hidden');
+  if(screen==='role') document.getElementById('roleScreen').classList.remove('hidden');
+  if(screen==='adminAuth') document.getElementById('adminAuthScreen').classList.remove('hidden');
+  if(screen==='franchiseAuth') document.getElementById('franchiseAuthScreen').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+/* ============================= ABOUT US MODAL ============================= */
+function openAbout(){ document.getElementById('aboutModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+function closeAbout(){ document.getElementById('aboutModal').classList.add('hidden'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    ['aboutModal','invoiceModal','editBillModal','editCustomerModal','settleModal'].forEach(id=>{
+      const m = document.getElementById(id);
+      if(m && !m.classList.contains('hidden')) m.classList.add('hidden');
+    });
+  }
+});
+/* ============================= INVOICE / BILL MODAL ============================= */
+function buildInvoiceCardHtml(t){
+  const itemsBlock = t.items ? '<div class="invoice-items">🎁 Diya gaya saman: ' + t.items + '</div>' : '';
+  const addrLine = t.customerAddress ? ' · ' + t.customerAddress : '';
+  return (
+    '<div class="invoice-card">' +
+      '<div class="invoice-head"><img src="' + COMPANY.logo + '" alt=""><div><div class="iname">' + COMPANY.name + '</div><div class="itag">' + COMPANY.address + '</div></div></div>' +
+      '<div class="invoice-meta"><span>Bill No: ' + t.txnId + '</span><span>' + formatDate(t.date) + '</span></div>' +
+      '<div class="invoice-cust"><div class="icname">' + t.customerName + '</div><div class="icphone">' + (t.customerPhone || '') + addrLine + '</div></div>' +
+      '<table class="invoice-table"><tr><td>⚖️ Weight</td><td style="text-align:right; font-weight:700;">' + t.weight + ' kg</td></tr><tr><td>💰 Rate</td><td style="text-align:right; font-weight:700;">₹' + t.rate + ' / kg</td></tr></table>' +
+      itemsBlock +
+      '<div class="invoice-total"><div class="lbl">Total Amount</div><div class="val">₹' + t.amount + '</div></div>' +
+      '<div class="invoice-foot">Dhanyawaad! · ' + COMPANY.name + ' ♻️</div>' +
+    '</div>'
+  );
+}
+function openInvoice(t){
+  currentInvoiceTxn = t;
+  document.getElementById('invoiceCardWrap').innerHTML = buildInvoiceCardHtml(t);
+  document.getElementById('invoiceModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function openInvoiceById(id){ const t = __dataRegistry[id]; if(t) openInvoice(t); }
+function closeInvoice(){ document.getElementById('invoiceModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function buildInvoiceMessage(t){
+  let msg = '*' + COMPANY.name + '*\n' + COMPANY.address + '\n\n';
+  msg += 'Namaste ' + t.customerName + ',\n';
+  msg += 'Aapse ' + formatDate(t.date) + ' ko ' + t.weight + ' kg purana kapda receive kiya gaya hai.\n';
+  msg += 'Rate: ₹' + t.rate + ' / kg\nTotal Amount: ₹' + t.amount + '\n';
+  if(t.items) msg += 'Diya gaya saman: ' + t.items + '\n';
+  msg += '\nBill No: ' + t.txnId + '\nDhanyawaad! 🙏\n🌐 oldkapda.com';
+  return msg;
+}
+function shareInvoiceWhatsApp(){
+  if(!currentInvoiceTxn) return false;
+  const phone = String(currentInvoiceTxn.customerPhone || '').replace(/\D/g,'');
+  if(phone.length !== 10){ toast('Customer ka valid 10 digit number nahi mila — WhatsApp khud nahi bhej paye', 'error'); return false; }
+  const url = 'https://wa.me/91' + phone + '?text=' + encodeURIComponent(buildInvoiceMessage(currentInvoiceTxn));
+  const win = window.open(url, '_blank');
+  if(!win){ toast('WhatsApp popup block ho gaya — "📤 WhatsApp Bhejo" button dabao', 'error'); return false; }
+  return true;
+}
+function shareInvoiceSMS(){
+  if(!currentInvoiceTxn) return;
+  const phone = String(currentInvoiceTxn.customerPhone || '').replace(/\D/g,'');
+  if(phone.length !== 10){ toast('Customer ka valid 10 digit number nahi mila', 'error'); return; }
+  window.open('sms:' + phone + '?body=' + encodeURIComponent(buildInvoiceMessage(currentInvoiceTxn)), '_blank');
+}
+function printInvoice(){ if(currentInvoiceTxn) window.print(); }
+/* ============================= BILL EDIT MODAL ============================= */
+function openEditBillById(id){
+  const t = __dataRegistry[id]; if(!t) return;
+  document.getElementById('ebError').textContent = '';
+  document.getElementById('ebTxnId').value = t.txnId;
+  document.getElementById('ebTxnIdLabel').textContent = t.txnId;
+  document.getElementById('ebCustLabel').textContent = t.customerName + ' (' + t.customerCode + ')';
+  document.getElementById('ebWeight').value = t.weight;
+  document.getElementById('ebRate').value = t.rate;
+  editBillSelectedItems = (t.items || '').split(',').map(s=>s.trim()).filter(Boolean);
+  renderEditBillItemChips(); calcEditBillAmount();
+  document.getElementById('editBillModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+}
+function closeEditBill(){ document.getElementById('editBillModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function renderEditBillItemChips(){
+  const wrap = document.getElementById('ebItemsChipGroup'); wrap.innerHTML = '';
+  allItems.forEach(item=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (editBillSelectedItems.includes(item) ? ' selected' : '');
+    chip.textContent = item;
+    chip.onclick = ()=>{
+      if(editBillSelectedItems.includes(item)) editBillSelectedItems = editBillSelectedItems.filter(i=>i!==item);
+      else editBillSelectedItems.push(item);
+      renderEditBillItemChips();
+    };
+    wrap.appendChild(chip);
+  });
+}
+function calcEditBillAmount(){
+  const w = parseFloat(document.getElementById('ebWeight').value) || 0;
+  const r = parseFloat(document.getElementById('ebRate').value) || 0;
+  document.getElementById('ebAmountVal').textContent = Math.round(w*r);
+}
+function saveEditBill(){
+  const txnId = document.getElementById('ebTxnId').value;
+  const weight = parseFloat(document.getElementById('ebWeight').value);
+  const rate = parseFloat(document.getElementById('ebRate').value);
+  const err = document.getElementById('ebError'); err.textContent = '';
+  if(!weight || weight<=0){ err.textContent = 'Weight sahi se daalo'; return; }
+  if(!rate || rate<=0){ err.textContent = 'Rate sahi se daalo'; return; }
+  const btn = document.getElementById('ebSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Update Karo';
+    if(res.success){
+      toast('Bill update ho gaya', 'success');
+      const idx = allTxnsCache.findIndex(x=>x.txnId===txnId);
+      if(idx>-1){ allTxnsCache[idx].weight=weight; allTxnsCache[idx].rate=rate; allTxnsCache[idx].amount=res.amount; allTxnsCache[idx].items=editBillSelectedItems.join(', '); }
+      closeEditBill(); renderRecordsTable(); loadFranchiseDashboard(); loadCustomersForEntry();
+    } else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Update Karo'; err.textContent = 'Error: ' + e.message; })
+  .updateTransaction(myFranchiseCode, txnId, { weight: weight, rate: rate, items: editBillSelectedItems });
+}
+/* ============================= BILL DELETE ============================= */
+function confirmDeleteBillById(id){
+  const t = __dataRegistry[id]; if(!t) return;
+  if(!confirm('Kya tum sach mein ye bill delete karna chahte ho?\n\n' + t.customerName + ' · ' + t.weight + ' kg · ₹' + t.amount + '\n\nYe wapas nahi hoga.')) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){
+      toast('Bill delete ho gaya', 'success');
+      allTxnsCache = allTxnsCache.filter(x=>x.txnId!==t.txnId);
+      renderRecordsTable(); loadFranchiseDashboard(); loadCustomersForEntry();
+    } else toast(res.message || 'Error aaya', 'error');
+  }).withFailureHandler(e=>{ toast('Error: '+e.message, 'error'); }).deleteTransaction(myFranchiseCode, t.txnId);
+}
+/* ============================= CUSTOMER EDIT MODAL ============================= */
+function openEditCustomerByCode(code){
+  const err = document.getElementById('ecError'); err.textContent = '';
+  document.getElementById('ecCode').value = code;
+  document.getElementById('ecCodeLabel').textContent = 'Code: ' + code + ' · Loading...';
+  document.getElementById('ecName').value = ''; document.getElementById('ecPhone').value = '';
+  document.getElementById('ecAddress').value = ''; document.getElementById('ecAltPhone').value = '';
+  document.getElementById('editCustomerModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  google.script.run.withSuccessHandler(c=>{
+    document.getElementById('ecCodeLabel').textContent = 'Code: ' + code;
+    if(!c){ err.textContent = 'Customer nahi mila'; return; }
+    document.getElementById('ecName').value = c.name || ''; document.getElementById('ecPhone').value = c.phone || '';
+    document.getElementById('ecAddress').value = c.address || ''; document.getElementById('ecAltPhone').value = c.alternatePhone || '';
+  }).withFailureHandler(e=>{ err.textContent = 'Error: ' + e.message; }).getCustomerByCode(myFranchiseCode, code);
+}
+function closeEditCustomer(){ document.getElementById('editCustomerModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function saveEditCustomer(){
+  const code = document.getElementById('ecCode').value;
+  const name = document.getElementById('ecName').value.trim();
+  const phone = document.getElementById('ecPhone').value.trim();
+  const address = document.getElementById('ecAddress').value.trim();
+  const altPhone = document.getElementById('ecAltPhone').value.trim();
+  const err = document.getElementById('ecError'); err.textContent = '';
+  if(!name){ err.textContent = 'Naam bharo'; return; }
+  if(!phone && !address){ err.textContent = 'Mobile number ya Address mein se kam se kam ek bharo'; return; }
+  const btn = document.getElementById('ecSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Update Karo';
+    if(res.success){
+      toast('Customer details update ho gaye', 'success');
+      allTxnsCache.forEach(t=>{ if(t.customerCode===code) t.customerName = name; });
+      closeEditCustomer(); renderRecordsTable(); loadCustomersForEntry();
+    } else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Update Karo'; err.textContent = 'Error: ' + e.message; })
+  .updateCustomerDetails(myFranchiseCode, code, name, phone, address, altPhone);
+}
+/* ============================= SIDEBAR ============================= */
+function openSidebar(who){
+  document.getElementById(who==='admin'?'adminSidebar':'franSidebar').classList.add('open');
+  document.getElementById(who==='admin'?'adminSidebarOverlay':'franSidebarOverlay').classList.add('show');
+}
+function closeSidebar(who){
+  document.getElementById(who==='admin'?'adminSidebar':'franSidebar').classList.remove('open');
+  document.getElementById(who==='admin'?'adminSidebarOverlay':'franSidebarOverlay').classList.remove('show');
+}
+/* ============================= ADMIN LOGIN ============================= */
+function doAdminLogin(){
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const btn = document.getElementById('loginBtn'); const err = document.getElementById('loginError'); err.textContent = '';
+  if(!user || !pass){ err.textContent = 'Username aur password dono bharo'; return; }
+  btn.innerHTML = '<span class="spinner"></span> Checking...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Login';
+    if(res.success){
+      saveSession('admin', {});
+      document.getElementById('adminAuthScreen').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      initAdminApp();
+      armBackGuard();
+    } else err.textContent = res.message || 'Login fail hua';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Login'; err.textContent = 'Error: ' + e.message; }).adminLogin(user, pass);
+}
+function saveAdminAccount(){
+  const cur = document.getElementById('acCurrentPass').value;
+  const newUser = document.getElementById('acNewUser').value.trim();
+  const newPass = document.getElementById('acNewPass').value.trim();
+  const err = document.getElementById('acError'); err.textContent = '';
+  if(!cur){ err.textContent = 'Current password bharo'; return; }
+  if(!newPass || newPass.length<4){ err.textContent = 'Naya password kam se kam 4 character ka rakho'; return; }
+  const btn = document.getElementById('acSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Update Karo';
+    if(res.success){ toast('Account update ho gaya! Agli baar naye login se aana.', 'success'); document.getElementById('acCurrentPass').value=''; document.getElementById('acNewUser').value=''; document.getElementById('acNewPass').value=''; }
+    else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Update Karo'; err.textContent = 'Error: ' + e.message; })
+  .changeAdminCredentials(cur, newUser, newPass);
+}
+/* ============================= FRANCHISE LOGIN ============================= */
+function doFranchiseLogin(){
+  const user = document.getElementById('franLoginUser').value.trim();
+  const pass = document.getElementById('franLoginPass').value;
+  const btn = document.getElementById('franLoginBtn'); const err = document.getElementById('franLoginError'); err.textContent = '';
+  if(!user || !pass){ err.textContent = 'Username aur password dono bharo'; return; }
+  btn.innerHTML = '<span class="spinner"></span> Checking...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Login';
+    if(res.success){
+      myFranchiseCode = res.code; myFranchiseName = res.name;
+      saveSession('franchise', { code: res.code, name: res.name });
+      document.getElementById('franchiseAuthScreen').classList.add('hidden');
+      document.getElementById('franchiseApp').classList.remove('hidden');
+      document.getElementById('franTopbarTitle').textContent = res.name;
+      document.getElementById('fDashTitle').textContent = 'Namaste, ' + res.name + ' 👋';
+      initFranchiseApp();
+      armBackGuard();
+    } else err.textContent = res.message || 'Login fail hua';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Login'; err.textContent = 'Error: ' + e.message; }).franchiseLogin(user, pass);
+}
+function saveFranchiseAccount(){
+  const cur = document.getElementById('fcCurrentPass').value;
+  const newPass = document.getElementById('fcNewPass').value.trim();
+  const err = document.getElementById('fcError'); err.textContent = '';
+  if(!cur){ err.textContent = 'Current password bharo'; return; }
+  if(!newPass || newPass.length<4){ err.textContent = 'Naya password kam se kam 4 character ka rakho'; return; }
+  const btn = document.getElementById('fcSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Update Karo';
+    if(res.success){ toast('Password update ho gaya!', 'success'); document.getElementById('fcCurrentPass').value=''; document.getElementById('fcNewPass').value=''; }
+    else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Update Karo'; err.textContent = 'Error: ' + e.message; })
+  .changeFranchisePassword(myFranchiseCode, cur, newPass);
+}
+/* ============================= TABLE HELPER ============================= */
+function buildTable(headers, rowsArrays){
+  let html = '<div class="table-wrap"><table><thead><tr>' + headers.map(h=>'<th>'+h+'</th>').join('') + '</tr></thead><tbody>';
+  rowsArrays.forEach(cells=>{ html += '<tr>' + cells.map((c,i)=>'<td data-label="'+headers[i]+'">'+c+'</td>').join('') + '</tr>'; });
+  html += '</tbody></table></div>';
+  return html;
+}
+function toast(msg, type){
+  const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + (type||'');
+  setTimeout(()=>{ t.classList.remove('show'); }, 3000);
+}
+function formatDate(d){
+  const dt = new Date(d); if(isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+/* =====================================================================
+   ADMIN APP
+   ===================================================================== */
+function showAdminPage(page){
+  document.querySelectorAll('#adminApp .page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('#adminApp .nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector('#adminApp .nav-item[data-page="'+page+'"]').classList.add('active');
+  closeSidebar('admin');
+  if(page==='a-dashboard') loadAdminDashboard();
+  if(page==='a-items') loadAdminManageItems();
+  if(page==='a-franchises') loadFranchiseList();
+  if(page==='a-website') loadAdminWebsiteSettings();
+}
+function initAdminApp(){
+  loadAdminDashboard();
+  loadItemsGlobal();
+  loadAllFranchisesCache();
+}
+function loadAllFranchisesCache(){
+  google.script.run.withSuccessHandler(list=>{ allFranchisesCache = list || []; }).withFailureHandler(()=>{ allFranchisesCache = []; }).getAllFranchises();
+}
+function loadAdminDashboard(){
+  google.script.run.withSuccessHandler(stats=>{
+    document.getElementById('aStatFranchises').textContent = stats.franchises;
+    document.getElementById('aStatCustomers').textContent = stats.customers;
+    document.getElementById('aStatWeight').textContent = stats.totalWeight + ' kg';
+    document.getElementById('aStatValue').textContent = '₹' + stats.totalValue;
+    document.getElementById('aPendingVal').textContent = '₹' + Math.round(stats.totalPending || 0);
+    document.getElementById('aSettledSub').textContent = 'Ab tak total ₹' + Math.round(stats.totalSettled || 0) + ' clear ho chuka hai';
+    document.getElementById('aPendingCard').classList.toggle('is-clear', (stats.totalPending||0) <= 0);
+
+    const wrap = document.getElementById('aFranchiseTableWrap');
+    if(!stats.perFranchise || !stats.perFranchise.length){
+      wrap.innerHTML = '<div style="color:var(--grey);">Abhi koi franchise nahi hai — "Manage Franchises" se banao.</div>';
+      return;
+    }
+    wrap.innerHTML = buildTable(['Franchise','Status','Customers','Entries','Kg','₹ Kamaya','₹ Pending',''], stats.perFranchise.map(f=>{
+      const rid = regData(f);
+      return [
+        f.name + ' <span class="code-pill">'+f.code+'</span>',
+        '<span class="status-pill '+(f.active?'on':'off')+'">'+(f.active?'Active':'Inactive')+'</span>',
+        f.customers, f.transactions, f.totalWeight.toFixed(1), '₹'+Math.round(f.totalValue), '₹'+Math.round(f.totalPending),
+        '<button class="btn btn-outline btn-sm" onclick="viewFranchiseFromDashboard(\''+rid+'\')">🔍 Dekho</button>'
+      ];
+    }));
+  }).getAdminDashboardStats();
+  loadAdminDateSummary();
+}
+function loadAdminDateSummary(){
+  const wrap = document.getElementById('aDateSummaryWrap');
+  wrap.innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(txns=>{
+    renderDateSummaryTable(txns, 'aDateSummaryWrap', true);
+  }).withFailureHandler(()=>{ wrap.innerHTML = 'Load nahi ho paaya.'; }).getAllTransactions();
+}
+/* Date-wise summary — kisi bhi transactions list (admin ke liye sabhi franchises,
+   franchise ke liye sirf apni) ko date ke hisaab se group karke dikhata hai.
+   showFranchiseCol true ho to "Franchises Active" column bhi jud jaata hai (admin view). */
+function renderDateSummaryTable(txns, wrapId, showFranchiseCol){
+  const wrap = document.getElementById(wrapId);
+  if(!txns || !txns.length){ wrap.innerHTML = '<div style="color:var(--grey);">Abhi data nahi hai.</div>'; return; }
+  const byDate = {};
+  txns.forEach(t=>{
+    const d = new Date(t.date);
+    if(isNaN(d)) return;
+    const key = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    if(!byDate[key]) byDate[key] = { entries:0, weight:0, value:0, franchises:new Set(), customers:new Set() };
+    byDate[key].entries++;
+    byDate[key].weight += parseFloat(t.weight)||0;
+    byDate[key].value += parseFloat(t.amount)||0;
+    if(t.franchiseCode) byDate[key].franchises.add(t.franchiseCode);
+    if(t.customerCode) byDate[key].customers.add(t.customerCode);
+  });
+  const keys = Object.keys(byDate).sort().reverse();
+  const headers = showFranchiseCol ? ['Date','Franchises','Customers','Entries','Kg','₹'] : ['Date','Customers','Entries','Kg','₹'];
+  const rows = keys.map(k=>{
+    const d = byDate[k];
+    const dateLabel = formatDate(k);
+    return showFranchiseCol
+      ? [dateLabel, d.franchises.size, d.customers.size, d.entries, d.weight.toFixed(1), '₹'+Math.round(d.value)]
+      : [dateLabel, d.customers.size, d.entries, d.weight.toFixed(1), '₹'+Math.round(d.value)];
+  });
+  wrap.innerHTML = buildTable(headers, rows);
+}
+function viewFranchiseFromDashboard(rid){
+  const f = __dataRegistry[rid]; if(!f) return;
+  showAdminPage('a-lookup');
+  document.querySelectorAll('#adminApp .nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector('#adminApp .nav-item[data-page="a-lookup"]').classList.add('active');
+  document.getElementById('aLookupInput').value = f.name + ' · ' + f.code;
+  loadAdminFranchiseDetail(f.code);
+}
+/* ---- Admin: Franchise Lookup (superfast instant filter, cached list) ---- */
+function onAdminFranchiseSearch(){
+  const q = document.getElementById('aLookupInput').value.trim().toLowerCase();
+  const list = !q ? allFranchisesCache.slice(0, 30)
+    : allFranchisesCache.filter(f => f.name.toLowerCase().includes(q) || f.username.toLowerCase().includes(q) || f.code.toLowerCase().includes(q));
+  renderAdminFranchiseSuggestions(list);
+}
+function renderAdminFranchiseSuggestions(list){
+  const box = document.getElementById('aLookupResults');
+  if(!list.length){ box.innerHTML = '<div style="padding:14px 12px; color:var(--grey); font-size:13px;">Koi franchise nahi mila</div>'; box.classList.remove('hidden'); return; }
+  box.innerHTML = list.map(f=>{
+    const rid = regData(f);
+    return '<div class="autocomplete-item" onmousedown="event.preventDefault(); selectAdminFranchiseById(\''+rid+'\')">'+
+      '<span class="ac-name">'+f.name+' <span class="code-pill">'+f.code+'</span></span><span class="ac-phone">'+(f.active?'🟢 Active':'⚪ Inactive')+'</span></div>';
+  }).join('');
+  box.classList.remove('hidden');
+}
+function selectAdminFranchiseById(rid){
+  const f = __dataRegistry[rid]; if(!f) return;
+  document.getElementById('aLookupInput').value = f.name + ' · ' + f.code;
+  document.getElementById('aLookupResults').classList.add('hidden');
+  loadAdminFranchiseDetail(f.code);
+}
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.autocomplete-wrap')){
+    ['custNameSuggest','custPhoneSuggest','lookupResults','aLookupResults'].forEach(id=>{
+      const el = document.getElementById(id); if(el) el.classList.add('hidden');
+    });
+  }
+});
+function loadAdminFranchiseDetail(franchiseCode){
+  const wrap = document.getElementById('aLookupDetail'); wrap.innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(customers=>{
+    google.script.run.withSuccessHandler(txns=>{
+      const totalWeight = txns.reduce((s,t)=>s+(parseFloat(t.weight)||0),0);
+      const totalValue = txns.reduce((s,t)=>s+(parseFloat(t.amount)||0),0);
+      const totalSettled = customers.reduce((s,c)=>s+(parseFloat(c.totalSettled)||0),0);
+      const totalPending = Math.max(0, totalValue - totalSettled);
+      let html = '<div class="card"><div class="stat-grid-auto">'+
+        '<div class="stat-card"><div class="num">'+customers.length+'</div><div class="lbl">Customers</div></div>'+
+        '<div class="stat-card"><div class="num">'+txns.length+'</div><div class="lbl">Entries</div></div>'+
+        '<div class="stat-card"><div class="num">'+totalWeight.toFixed(1)+' kg</div><div class="lbl">Total Weight</div></div>'+
+        '<div class="stat-card"><div class="num">₹'+Math.round(totalValue)+'</div><div class="lbl">Total ₹</div></div>'+
+        '<div class="stat-card"><div class="num">₹'+Math.round(totalPending)+'</div><div class="lbl">Pending ₹</div></div>'+
+        '</div></div>';
+      html += '<div class="card"><h3>Customers</h3>' + (customers.length ? buildTable(
+        ['Naam','Phone','Kg','₹ Kamaya','Pending'],
+        customers.map(c=>[c.name, c.phone || c.address || '—', c.totalWeight, '₹'+Math.round(c.totalValue), '₹'+Math.max(0, Math.round(c.totalValue-c.totalSettled))])
+      ) : '<div style="color:var(--grey);">Is franchise ke abhi tak koi customers nahi hain.</div>') + '</div>';
+      html += '<div class="card"><h3>Recent Entries</h3>' + (txns.length ? buildTable(
+        ['Date','Customer','Kg','₹','Items'],
+        txns.slice(0,20).map(t=>[formatDate(t.date), t.customerName, t.weight, '₹'+t.amount, t.items || '—'])
+      ) : '<div style="color:var(--grey);">Abhi tak koi entry nahi hai.</div>') + '</div>';
+      wrap.innerHTML = html;
+    }).getAllTransactions(franchiseCode);
+  }).getAllCustomersList(franchiseCode);
+}
+/* ---- Admin: Manage Franchises ---- */
+function createFranchiseSubmit(){
+  const name = document.getElementById('nfName').value.trim();
+  const phone = document.getElementById('nfPhone').value.trim();
+  const username = document.getElementById('nfUsername').value.trim();
+  const password = document.getElementById('nfPassword').value.trim();
+  const err = document.getElementById('nfError'); err.textContent = '';
+  if(!name || !username || !password){ err.textContent = 'Naam, Username aur Password zaroori hain'; return; }
+  const btn = document.getElementById('nfSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Franchise Banao';
+    if(res.success){
+      toast('Franchise ban gaya! Code: ' + res.code, 'success');
+      document.getElementById('nfName').value=''; document.getElementById('nfPhone').value='';
+      document.getElementById('nfUsername').value=''; document.getElementById('nfPassword').value='';
+      loadFranchiseList(); loadAllFranchisesCache();
+    } else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Franchise Banao'; err.textContent = 'Error: ' + e.message; })
+  .createFranchise(name, phone, username, password);
+}
+function loadFranchiseList(){
+  const wrap = document.getElementById('franchiseListWrap'); wrap.innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(list=>{
+    allFranchisesCache = list || [];
+    if(!list.length){ wrap.innerHTML = '<div style="color:var(--grey);">Abhi koi franchise nahi hai.</div>'; return; }
+    wrap.innerHTML = buildTable(['Code','Naam','Username','Password','Status','Actions'], list.map(f=>{
+      const rid = regData(f);
+      return [
+        '<span class="code-pill">'+f.code+'</span>', f.name, f.username,
+        '<span id="fpwspan-'+rid+'" style="font-weight:700;">••••••</span> '+
+          '<button class="btn btn-outline btn-sm" style="padding:4px 10px; min-height:28px;" onclick="toggleFranchisePw(\''+rid+'\')">👁️</button>',
+        '<span class="status-pill '+(f.active?'on':'off')+'">'+(f.active?'Active':'Inactive')+'</span>',
+        '<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">'+
+          '<button class="btn btn-outline btn-sm" onclick="promptResetFranchisePw(\''+rid+'\')">🔑 Password Badlo</button>'+
+          '<button class="btn btn-outline btn-sm" onclick="toggleFranchiseActiveById(\''+rid+'\')">'+(f.active?'⏸️ Band Karo':'▶️ Chalu Karo')+'</button>'+
+        '</div>'
+      ];
+    }));
+  }).withFailureHandler(()=>{ wrap.innerHTML = 'Load nahi ho paaya.'; }).getAllFranchises();
+}
+// Admin agar franchise ka bhoola hua password dekhna chahe — table mein hi reveal/hide
+// ho jaata hai, alag se dobara backend call karne ki zaroorat nahi (data pehle se registry mein hai).
+function toggleFranchisePw(rid){
+  const f = __dataRegistry[rid]; if(!f) return;
+  const span = document.getElementById('fpwspan-'+rid); if(!span) return;
+  if(span.dataset.shown === '1'){ span.textContent = '••••••'; span.dataset.shown = ''; }
+  else { span.textContent = f.password ? f.password : '(khali — password reset karo)'; span.dataset.shown = '1'; }
+}
+function promptResetFranchisePw(rid){
+  const f = __dataRegistry[rid]; if(!f) return;
+  const newPass = prompt('"'+f.name+'" ke liye naya password daalo (min 4 character):', f.password || '');
+  if(newPass === null) return;
+  if(newPass.trim().length < 4){ toast('Password kam se kam 4 character ka hona chahiye', 'error'); return; }
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){ toast('Password update ho gaya', 'success'); loadFranchiseList(); loadAllFranchisesCache(); }
+    else toast(res.message || 'Error aaya', 'error');
+  }).withFailureHandler(e=>{ toast('Error: '+e.message, 'error'); }).resetFranchisePassword(f.code, newPass.trim());
+}
+function toggleFranchiseActiveById(rid){
+  const f = __dataRegistry[rid]; if(!f) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){ toast(f.active ? 'Franchise band kar diya' : 'Franchise chalu kar diya', 'success'); loadFranchiseList(); loadAllFranchisesCache(); }
+    else toast(res.message || 'Error aaya', 'error');
+  }).withFailureHandler(e=>{ toast('Error: '+e.message, 'error'); }).setFranchiseActive(f.code, !f.active);
+}
+/* ---- Admin: Weight Calculator ---- */
+function calcAdminWC(){
+  const w = parseFloat(document.getElementById('aWcWeight').value) || 0;
+  const r = parseFloat(document.getElementById('aWcRate').value) || 0;
+  document.getElementById('aWcAmountVal').textContent = Math.round(w*r);
+}
+/* ---- Admin: Manage Items ---- */
+function loadAdminManageItems(){
+  google.script.run.withSuccessHandler(items=>{
+    allItems = items;
+    document.getElementById('aManageItemsChips').innerHTML = items.map(i=>'<div class="chip">'+i+'</div>').join('');
+    renderSettleItemsDatalist();
+  }).getItemsList();
+}
+function addItemFromAdmin(){
+  const val = document.getElementById('aManageNewItem').value.trim(); if(!val) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){ document.getElementById('aManageNewItem').value=''; loadAdminManageItems(); toast('Item add ho gaya', 'success'); }
+    else toast(res.message, 'error');
+  }).addItem(val);
+}
+/* ---- Admin: Website (homepage background photo + "Kya Milta Hai" items) ---- */
+function loadAdminWebsiteSettings(){
+  document.getElementById('awHeroPreview').src = document.getElementById('heroBgImg').src || DEFAULT_HERO_URL;
+  const listWrap = document.getElementById('awItemsListWrap');
+  listWrap.innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(settings=>{
+    document.getElementById('awHeroPreview').src = (settings && settings.heroImageUrl) || DEFAULT_HERO_URL;
+    renderAdminHomepageItemsList((settings && settings.homepageItems) || []);
+  }).withFailureHandler(()=>{ listWrap.innerHTML = '<div style="color:var(--grey);">Load nahi ho paaya — backend mein ye naye functions abhi add nahi hue lagte.</div>'; }).getSiteSettings();
+}
+function renderAdminHomepageItemsList(items){
+  const wrap = document.getElementById('awItemsListWrap');
+  if(!items.length){ wrap.innerHTML = '<div style="color:var(--grey);">Abhi koi item add nahi hua — neeche se add karo, homepage par turant dikhne lagega.</div>'; return; }
+  wrap.innerHTML = items.map(i=>{
+    const rid = regData(i);
+    return '<div class="aw-item-row"><img src="'+i.url+'" alt=""><div class="awi-name">'+(i.name||'')+'</div>'+
+      '<button class="awi-remove" onclick="deleteHomepageItemAdmin(\''+rid+'\')">✕</button></div>';
+  }).join('');
+}
+// File ko base64 mein padhta hai taaki google.script.run ko bheja ja sake (Apps Script FormData accept nahi karta).
+function readFileAsDataUrl(file, cb){
+  const reader = new FileReader();
+  reader.onload = ev => cb(ev.target.result);
+  reader.readAsDataURL(file);
+}
+function onHeroFileSelected(e){
+  const file = e.target.files[0]; if(!file) return;
+  const err = document.getElementById('awHeroError'); err.textContent = '';
+  readFileAsDataUrl(file, dataUrl=>{
+    const currentImg = document.getElementById('heroBgImg');
+    const targetW = currentImg.naturalWidth, targetH = currentImg.naturalHeight;
+    const check = new Image();
+    check.onload = function(){
+      if(targetW && targetH && (check.naturalWidth !== targetW || check.naturalHeight !== targetH)){
+        alert('Suggestion: current background photo ka size '+targetW+' x '+targetH+' px hai, aapki photo '+check.naturalWidth+' x '+check.naturalHeight+' px hai. Best dikhne ke liye same size rakhna behtar hai — lekin ye photo ab bhi upload ho jaayegi.');
+      }
+      uploadHeroImage(dataUrl, file.type);
+    };
+    check.src = dataUrl;
+  });
+}
+function uploadHeroImage(dataUrl, mimeType){
+  const btn = document.getElementById('awHeroSaveBtn'); const prevLabel = btn.innerHTML;
+  btn.innerHTML = '<span class="spinner"></span> Uploading...';
+  const base64 = dataUrl.split(',')[1];
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = prevLabel;
+    document.getElementById('awHeroFile').value = '';
+    if(res.success){
+      document.getElementById('awHeroPreview').src = res.url;
+      document.getElementById('heroBgImg').src = res.url;
+      toast('Background photo hamesha ke liye save ho gayi!', 'success');
+    } else {
+      document.getElementById('awHeroError').textContent = res.message || 'Error aaya';
+    }
+  }).withFailureHandler(e=>{ btn.innerHTML = prevLabel; document.getElementById('awHeroError').textContent = 'Error: ' + e.message; })
+  .saveHeroImage(base64, mimeType);
+}
+function resetHeroImage(){
+  if(!confirm('Background photo default par wapas kar doon?')) return;
+  google.script.run.withSuccessHandler(res=>{
+    const url = (res && res.url) || DEFAULT_HERO_URL;
+    document.getElementById('awHeroPreview').src = url;
+    document.getElementById('heroBgImg').src = url;
+    toast('Default background wapas laga di gayi', 'success');
+  }).withFailureHandler(e=>{ toast('Error: ' + e.message, 'error'); }).resetHeroImage();
+}
+function addHomepageItem(){
+  const name = document.getElementById('awNewItemName').value.trim();
+  const file = document.getElementById('awNewItemFile').files[0];
+  const err = document.getElementById('awItemError'); err.textContent = '';
+  if(!name){ err.textContent = 'Item ka naam bharo'; return; }
+  if(!file){ err.textContent = 'Item ki photo choose karo'; return; }
+  readFileAsDataUrl(file, dataUrl=>{
+    const base64 = dataUrl.split(',')[1];
+    google.script.run.withSuccessHandler(res=>{
+      if(res.success){
+        document.getElementById('awNewItemName').value = '';
+        document.getElementById('awNewItemFile').value = '';
+        renderAdminHomepageItemsList(res.items || []);
+        renderHomepageItems(res.items || []);
+        toast('Item add ho gaya, homepage par dikhne lagega', 'success');
+      } else err.textContent = res.message || 'Error aaya';
+    }).withFailureHandler(e=>{ err.textContent = 'Error: ' + e.message; })
+    .saveHomepageItem(name, base64, file.type);
+  });
+}
+function deleteHomepageItemAdmin(rid){
+  const item = __dataRegistry[rid]; if(!item) return;
+  if(!confirm('"'+item.name+'" item hatana hai?')) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){
+      renderAdminHomepageItemsList(res.items || []);
+      renderHomepageItems(res.items || []);
+      toast('Item hata diya gaya', 'success');
+    } else toast(res.message || 'Error aaya', 'error');
+  }).withFailureHandler(e=>{ toast('Error: ' + e.message, 'error'); }).deleteHomepageItem(item.id);
+}
+/* =====================================================================
+   FRANCHISE APP
+   ===================================================================== */
+function showFranPage(page){
+  document.querySelectorAll('#franchiseApp .page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById('page-'+page).classList.remove('hidden');
+  document.querySelectorAll('#franchiseApp .nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector('#franchiseApp .nav-item[data-page="'+page+'"]').classList.add('active');
+  closeSidebar('fran');
+  if(page==='f-dashboard') loadFranchiseDashboard();
+  if(page==='f-records') loadRecords();
+  if(page==='f-items') loadManageItems();
+}
+function initFranchiseApp(){
+  loadFranchiseDashboard();
+  loadItemsForEntry();
+  loadCustomersForEntry();
+}
+function loadItemsGlobal(){ google.script.run.withSuccessHandler(items=>{ allItems = items; renderSettleItemsDatalist(); }).getItemsList(); }
+function loadCustomersForEntry(){
+  google.script.run.withSuccessHandler(list=>{ allCustomers = list || []; }).withFailureHandler(()=>{ allCustomers = []; }).getAllCustomersList(myFranchiseCode);
+}
+/* ---- Franchise Dashboard ---- */
+function loadFranchiseDashboard(){
+  google.script.run.withSuccessHandler(stats=>{
+    document.getElementById('fStatCustomers').textContent = stats.customers;
+    document.getElementById('fStatTxns').textContent = stats.transactions;
+    document.getElementById('fStatWeight').textContent = stats.totalWeight + ' kg';
+    document.getElementById('fStatValue').textContent = '₹' + stats.totalValue;
+    document.getElementById('fPendingVal').textContent = '₹' + Math.round(stats.totalPending || 0);
+    document.getElementById('fSettledSub').textContent = 'Ab tak total ₹' + Math.round(stats.totalSettled || 0) + ' clear ho chuka hai';
+    document.getElementById('fPendingCard').classList.toggle('is-clear', (stats.totalPending||0) <= 0);
+  }).getFranchiseDashboardStats(myFranchiseCode);
+  google.script.run.withSuccessHandler(txns=>{
+    const recent = txns.slice(0,8);
+    let html = buildTable(['Date','Customer','Kg','₹','Items','Bill'], recent.map(t=>{
+      const rid = regData(t);
+      return [formatDate(t.date), t.customerName+' <span class="code-pill">'+t.customerCode+'</span>', t.weight, '₹'+t.amount, t.items,
+      '<button class="btn btn-outline btn-sm" onclick="openInvoiceById(\''+rid+'\')">🧾 Bill</button>'];
+    }));
+    if(recent.length===0) html = '<div style="color:var(--grey);">Abhi tak koi entry nahi hai.</div>';
+    document.getElementById('fRecentTableWrap').innerHTML = html;
+    renderDateSummaryTable(txns, 'fDateSummaryWrap', false);
+  }).getAllTransactions(myFranchiseCode);
+}
+/* ---- New Entry ---- */
+function loadItemsForEntry(){ google.script.run.withSuccessHandler(items=>{ allItems = items; renderItemChips(); renderSettleItemsDatalist(); }).getItemsList(); }
+function renderItemChips(){
+  const wrap = document.getElementById('itemsChipGroup'); wrap.innerHTML = '';
+  allItems.forEach(item=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (selectedItems.includes(item) ? ' selected' : '');
+    chip.textContent = item;
+    chip.onclick = ()=>{
+      if(selectedItems.includes(item)) selectedItems = selectedItems.filter(i=>i!==item);
+      else selectedItems.push(item);
+      renderItemChips();
+    };
+    wrap.appendChild(chip);
+  });
+}
+function addNewItemFromEntry(){
+  const val = document.getElementById('newItemInput').value.trim(); if(!val) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){ document.getElementById('newItemInput').value=''; loadItemsForEntry(); renderSettleItemsDatalist(); toast('Item add ho gaya', 'success'); }
+    else toast(res.message, 'error');
+  }).addItem(val);
+}
+let custPreviewTimer;
+function onCustDetailsChange(activeField){
+  if(activeField) renderCustSuggestions(activeField);
+  clearTimeout(custPreviewTimer);
+  const name = document.getElementById('entryCustName').value.trim();
+  const phone = document.getElementById('entryCustPhone').value.trim();
+  const box = document.getElementById('custMatchBox');
+  if(!name || phone.length < 10){ box.innerHTML=''; return; }
+  custPreviewTimer = setTimeout(()=>{
+    google.script.run.withSuccessHandler(res=>{
+      if(res.found){
+        box.innerHTML = '<div class="customer-badge"><div><div class="name">'+res.name+'</div><div class="code">'+res.code+' · Pehle se registered</div></div>'+
+          '<div class="stats"><div class="n">'+(res.visits||0)+'</div><div class="l">Purani Visits</div></div></div>';
+        const addrEl = document.getElementById('entryCustAddress');
+        if(!addrEl.value && res.address) addrEl.value = res.address;
+      } else if(res.phoneConflict){
+        box.innerHTML = '<div class="card" style="border-color:var(--warning); margin-bottom:0;">⚠️ Ye mobile number pehle se <b>'+res.existingCode+'</b> — <b>'+res.existingName+'</b> ke naam se registered hai.</div>';
+      } else {
+        box.innerHTML = '<div style="color:var(--grey); font-size:13px; padding:6px 0;">🆕 Naya customer banega jab entry save karoge.</div>';
+      }
+    }).withFailureHandler(()=>{ box.innerHTML=''; }).previewCustomer(myFranchiseCode, name, phone);
+  }, 400);
+}
+/* Superfast instant-filter customer autocomplete — poori list ek baar cached hai, koi backend call nahi */
+function renderCustSuggestions(activeField){
+  const nameVal = document.getElementById('entryCustName').value.trim().toLowerCase();
+  const phoneVal = document.getElementById('entryCustPhone').value.trim();
+  const nameBox = document.getElementById('custNameSuggest');
+  const phoneBox = document.getElementById('custPhoneSuggest');
+  function itemsHtml(list){
+    return list.map(c=>{
+      const rid = regData(c);
+      const sub = c.phone || c.address || 'no phone';
+      return '<div class="autocomplete-item" onmousedown="event.preventDefault(); selectSuggestedCustomerById(\''+rid+'\')">'+
+      '<span class="ac-name">'+c.name+'</span><span class="ac-phone">'+sub+'</span></div>';
+    }).join('');
+  }
+  if(activeField === 'phone'){ nameBox.classList.add('hidden'); nameBox.innerHTML=''; }
+  else if(!allCustomers.length){ nameBox.classList.add('hidden'); nameBox.innerHTML=''; }
+  else {
+    const matches = nameVal.length === 0 ? allCustomers.slice(0, 8)
+      : allCustomers.filter(c=> String(c.name).toLowerCase().includes(nameVal) || String(c.phone).includes(nameVal)).slice(0, 8);
+    if(matches.length){ nameBox.innerHTML = itemsHtml(matches); nameBox.classList.remove('hidden'); }
+    else { nameBox.classList.add('hidden'); nameBox.innerHTML=''; }
+  }
+  if(activeField === 'name'){ phoneBox.classList.add('hidden'); phoneBox.innerHTML=''; }
+  else if(!allCustomers.length){ phoneBox.classList.add('hidden'); phoneBox.innerHTML=''; }
+  else {
+    const matches = phoneVal.length === 0 ? allCustomers.slice(0, 8)
+      : allCustomers.filter(c=> String(c.phone).includes(phoneVal)).slice(0, 8);
+    if(matches.length){ phoneBox.innerHTML = itemsHtml(matches); phoneBox.classList.remove('hidden'); }
+    else { phoneBox.classList.add('hidden'); phoneBox.innerHTML=''; }
+  }
+}
+function selectSuggestedCustomer(c){
+  document.getElementById('entryCustName').value = c.name;
+  document.getElementById('entryCustPhone').value = c.phone;
+  document.getElementById('entryCustAddress').value = c.address || '';
+  document.getElementById('custNameSuggest').classList.add('hidden');
+  document.getElementById('custPhoneSuggest').classList.add('hidden');
+  onCustDetailsChange();
+}
+function selectSuggestedCustomerById(id){ const c = __dataRegistry[id]; if(c) selectSuggestedCustomer(c); }
+/* ---- Customer Lookup (franchise's own — superfast local filter for cache hits, live backend for full search) ---- */
+let lookupTimer;
+function onLookupSearch(){
+  clearTimeout(lookupTimer);
+  const q = document.getElementById('lookupInput').value.trim();
+  lookupTimer = setTimeout(()=>{
+    google.script.run.withSuccessHandler(results=>{ renderLookupSuggestions(results); })
+      .withFailureHandler(()=>{ renderLookupSuggestions([]); }).searchCustomer(myFranchiseCode, q);
+  }, 200);
+}
+function renderLookupSuggestions(list){
+  const box = document.getElementById('lookupResults');
+  if(!list || !list.length){ box.innerHTML = '<div style="padding:14px 12px; color:var(--grey); font-size:13px;">Koi customer nahi mila</div>'; box.classList.remove('hidden'); return; }
+  box.innerHTML = list.slice(0, 40).map(c=>{
+    const rid = regData(c);
+    const sub = c.phone || c.address || 'no phone';
+    return '<div class="autocomplete-item" onmousedown="event.preventDefault(); selectLookupCustomerById(\''+rid+'\')">'+
+      '<div style="min-width:0; overflow:hidden;"><div class="ac-name">'+c.name+' <span class="code-pill">'+c.code+'</span></div><div class="ac-phone">'+sub+'</div></div>'+
+      '<div style="text-align:right; flex-shrink:0;"><div style="font-weight:800; color:var(--primary); font-size:13px;">₹'+c.totalValue+'</div><div style="font-size:11px; color:var(--grey);">'+c.visits+' visits</div></div>'+
+    '</div>';
+  }).join('');
+  box.classList.remove('hidden');
+}
+function selectLookupCustomerById(id){
+  const c = __dataRegistry[id]; if(!c) return;
+  document.getElementById('lookupInput').value = c.name + ' · ' + (c.phone || c.address || c.code);
+  document.getElementById('lookupResults').classList.add('hidden');
+  loadLookupDetail(c.code);
+}
+function calcAmount(){
+  const w = parseFloat(document.getElementById('entryWeight').value) || 0;
+  const r = parseFloat(document.getElementById('entryRate').value) || 0;
+  document.getElementById('calcAmountVal').textContent = Math.round(w*r);
+}
+function onPhotoSelected(e){
+  const file = e.target.files[0]; if(!file) return;
+  photoMime = file.type;
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    photoBase64 = evt.target.result.split(',')[1];
+    document.getElementById('cameraBtn').classList.add('has-file');
+    document.getElementById('galleryBtn').classList.add('has-file');
+    document.getElementById('photoPreviewWrap').innerHTML =
+      '<div class="photo-preview-card"><img src="'+evt.target.result+'"><div><button type="button" class="photo-remove-btn" onclick="removeSelectedPhoto()">✕ Photo hatao</button></div></div>';
+  };
+  reader.readAsDataURL(file);
+}
+function removeSelectedPhoto(){
+  photoBase64 = null; photoMime = null;
+  document.getElementById('cameraInput').value = ''; document.getElementById('galleryInput').value = '';
+  document.getElementById('cameraBtn').classList.remove('has-file'); document.getElementById('galleryBtn').classList.remove('has-file');
+  document.getElementById('photoPreviewWrap').innerHTML = '';
+}
+function submitEntry(){
+  const custName = document.getElementById('entryCustName').value.trim();
+  const custPhone = document.getElementById('entryCustPhone').value.trim();
+  if(!custName){ toast('Naam bharo', 'error'); return; }
+  const custAddress = document.getElementById('entryCustAddress').value.trim();
+  if(!custPhone && !custAddress){ toast('Mobile number ya Address mein se kam se kam ek bharo', 'error'); return; }
+  const weight = parseFloat(document.getElementById('entryWeight').value);
+  if(!weight || weight<=0){ toast('Weight sahi se daalo', 'error'); return; }
+  const rate = parseFloat(document.getElementById('entryRate').value) || 5;
+  const btn = document.getElementById('submitEntryBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  const payload = {
+    customerName: custName, customerPhone: custPhone, customerAddress: custAddress,
+    weight: weight, rate: rate, items: selectedItems,
+    photoBase64: photoBase64, photoMime: photoMime, enteredBy: myFranchiseName || 'franchise'
+  };
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Entry Save Karo';
+    if(res.success){
+      toast((res.isNewCustomer ? 'Naya customer + entry ' : 'Entry ') + 'save ho gayi! ₹'+res.amount+' · '+res.customerCode, 'success');
+      const invoiceTxn = {
+        txnId: res.txnId, date: new Date().toISOString(),
+        customerName: res.customerName, customerPhone: res.customerPhone || custPhone,
+        customerAddress: res.customerAddress || custAddress,
+        weight: weight, rate: rate, amount: res.amount, items: selectedItems.join(', ')
+      };
+      selectedItems = []; removeSelectedPhoto();
+      document.getElementById('entryCustName').value = ''; document.getElementById('entryCustPhone').value = '';
+      document.getElementById('entryCustAddress').value = ''; document.getElementById('custMatchBox').innerHTML = '';
+      document.getElementById('custNameSuggest').classList.add('hidden'); document.getElementById('custPhoneSuggest').classList.add('hidden');
+      document.getElementById('entryWeight').value = ''; document.getElementById('entryRate').value = 5;
+      document.getElementById('calcAmountVal').textContent = '0';
+      renderItemChips(); loadFranchiseDashboard(); loadCustomersForEntry();
+      openInvoice(invoiceTxn);
+      shareInvoiceWhatsApp();
+    } else toast(res.message || 'Error aaya', 'error');
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Entry Save Karo'; toast('Error: '+e.message, 'error'); }).addTransaction(myFranchiseCode, payload);
+}
+/* ---- Weight Calculator ---- */
+function calcWC(){
+  const w = parseFloat(document.getElementById('wcWeight').value) || 0;
+  const r = parseFloat(document.getElementById('wcRate').value) || 0;
+  document.getElementById('wcAmountVal').textContent = Math.round(w*r);
+}
+/* ---- Lookup Detail + Payment Settlement ---- */
+function loadLookupDetail(code){
+  document.getElementById('lookupDetail').innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(res=>{
+    if(!res.success){ document.getElementById('lookupDetail').innerHTML=''; toast(res.message,'error'); return; }
+    const c = res.customer;
+    settleCurrentCustomer = c;
+    const isClear = c.pendingAmount <= 0;
+    let html = '<div class="card"><div class="customer-badge"><div><div class="name">'+c.name+'</div><div class="code">'+c.code+' · '+(c.phone||'no phone')+(c.address?' · '+c.address:'')+'</div></div>'+
+      '<div class="stats"><div class="n">'+c.totalWeight+' kg</div><div class="l">Total Weight</div></div></div>'+
+      '<div class="stat-grid-auto"><div class="stat-card"><div class="num">₹'+c.totalValue+'</div><div class="lbl">Total Kamaya</div></div>'+
+      '<div class="stat-card"><div class="num">₹'+c.totalSettled+'</div><div class="lbl">Total Clear Hua</div></div>'+
+      '<div class="stat-card"><div class="num">'+c.visits+'</div><div class="lbl">Total Visits</div></div></div>'+
+      '<div class="hisaab-card'+(isClear?' is-clear':'')+'"><div><div class="hc-label">'+(isClear?'✅ Poora Hisaab Clear Hai':'⏳ Pending Amount')+'</div>'+
+      '<div class="hc-val">₹'+c.pendingAmount+'</div>'+(isClear?'':'<div class="hc-sub">Ye amount customer ko abhi tak nahi mila</div>')+'</div>'+
+      (isClear?'':'<button class="btn btn-primary btn-sm" onclick="openSettle()">💰 Payment Clear Karo</button>')+
+      '</div>'+
+      '<div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="openEditCustomerByCode(\''+c.code+'\')">✏️ Customer Edit Karo</button></div>'+
+      '</div>';
+    html += '<div class="card"><h3>Visit History</h3>' + (res.history.length ? buildTable(
+      ['Date','Kg','Rate','₹','Items','Photo','Bill'],
+      res.history.map(h=>{
+        const t = { txnId:h.txnId, date:h.date, customerName:c.name, customerPhone:c.phone, customerAddress:c.address, weight:h.weight, rate:h.rate, amount:h.amount, items:h.items };
+        const rid = regData(t);
+        return [formatDate(h.date), h.weight, '₹'+h.rate, '₹'+h.amount, h.items,
+          h.photo?'<a class="link-a" href="'+h.photo+'" target="_blank">Dekho</a>':'—',
+          '<button class="btn btn-outline btn-sm" onclick="openInvoiceById(\''+rid+'\')">🧾 Bill</button>'];
+      })
+    ) : '<div style="color:var(--grey);">Abhi tak koi visit nahi hai.</div>') + '</div>';
+    if(res.settlements && res.settlements.length){
+      html += '<div class="card"><h3>💰 Payment History</h3>' + buildTable(
+        ['Date','Items Diye','Item Value','Cash','Total','Note'],
+        res.settlements.map(s=>[
+          formatDate(s.date),
+          (s.itemsGiven||[]).map(it=>it.name+' (₹'+it.value+')').join(', ') || '—',
+          '₹'+Math.round(s.itemsValue||0), '₹'+Math.round(s.cashAmount||0), '₹'+Math.round(s.amount), s.note || '—'
+        ])
+      ) + '</div>';
+    }
+    document.getElementById('lookupDetail').innerHTML = html;
+  }).getCustomerHistory(myFranchiseCode, code);
+}
+/* ---- Payment Settle modal (item + value rows, running diff, cash to cover rest) ---- */
+function openSettle(){
+  if(!settleCurrentCustomer) return;
+  const c = settleCurrentCustomer;
+  document.getElementById('stCustLabel').textContent = c.name + ' (' + c.code + ')';
+  document.getElementById('stPendingVal').textContent = '₹' + Math.round(c.pendingAmount);
+  document.getElementById('stCash').value = 0;
+  document.getElementById('stCashReceived').checked = false;
+  document.getElementById('stCashLabel').textContent = 'Cash Diya Gaya (₹)';
+  document.getElementById('stNote').value = '';
+  document.getElementById('stError').textContent = '';
+  settleItemRows = [{ name: '', value: '' }];
+  renderSettleItemsDatalist();
+  renderSettleItemRows();
+  recalcSettleDiff();
+  document.getElementById('settleModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeSettle(){ document.getElementById('settleModal').classList.add('hidden'); document.body.style.overflow = ''; }
+function addSettleItemRow(){ settleItemRows.push({ name:'', value:'' }); renderSettleItemRows(); }
+// Sabhi settle-related dropdowns (yahan ek hi datalist hai) ko taaza items se refresh karo —
+// jahan bhi item add hota hai (New Entry, Manage Items) wahan se bhi ye call ho jaata hai.
+function renderSettleItemsDatalist(){
+  const dl = document.getElementById('stItemsDatalist');
+  if(dl) dl.innerHTML = allItems.map(i=>'<option value="'+i+'">').join('');
+}
+function renderSettleItemRows(){
+  const wrap = document.getElementById('stItemsWrap');
+  wrap.innerHTML = settleItemRows.map((row, idx)=>{
+    return '<div class="settle-item-row">'+
+      '<input type="text" class="si-name" list="stItemsDatalist" placeholder="Item naam (ya naya type karo)" value="'+(row.name||'').replace(/"/g,'&quot;')+'" '+
+        'oninput="updateSettleRow('+idx+',\'name\',this.value)" onblur="maybeAddNewSettleItem('+idx+')">'+
+      '<input type="number" class="si-value" placeholder="₹ Value" value="'+row.value+'" oninput="updateSettleRow('+idx+',\'value\',this.value)">'+
+      '<button type="button" class="si-remove" onclick="removeSettleRow('+idx+')">✕</button>'+
+    '</div>';
+  }).join('');
+}
+function updateSettleRow(idx, field, val){ settleItemRows[idx][field] = val; recalcSettleDiff(); }
+function removeSettleRow(idx){ settleItemRows.splice(idx,1); if(!settleItemRows.length) settleItemRows.push({name:'',value:''}); renderSettleItemRows(); recalcSettleDiff(); }
+// Agar franchise ne aisa item naam type kiya jo list mein nahi hai, to save hote hi
+// khud-ba-khud global Items list mein add ho jaata hai (New Entry chips mein bhi aa jaayega).
+function maybeAddNewSettleItem(idx){
+  const row = settleItemRows[idx]; if(!row) return;
+  const val = (row.name || '').trim(); if(!val) return;
+  const exists = allItems.some(i => i.toLowerCase() === val.toLowerCase());
+  if(exists) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){
+      allItems.push(val);
+      renderSettleItemsDatalist();
+      if(typeof renderItemChips === 'function') renderItemChips();
+      toast('Naya item "'+val+'" list mein add ho gaya', 'success');
+    }
+  }).withFailureHandler(()=>{}).addItem(val);
+}
+function recalcSettleDiff(){
+  if(!settleCurrentCustomer) return null;
+  const itemsTotal = settleItemRows.reduce((s,r)=>s+(parseFloat(r.value)||0),0);
+  const rawCash = parseFloat(document.getElementById('stCash').value) || 0;
+  const isReceived = document.getElementById('stCashReceived').checked;
+  const cash = isReceived ? -rawCash : rawCash; // "liya gaya" cash ulta direction mein count hota hai
+  const cashLabel = document.getElementById('stCashLabel');
+  if(cashLabel) cashLabel.textContent = isReceived ? 'Cash Liya Gaya (₹)' : 'Cash Diya Gaya (₹)';
+  const covered = itemsTotal + cash;
+  const pending = settleCurrentCustomer.pendingAmount;
+  const remaining = pending - covered;
+  const diffBox = document.getElementById('stDiffBox');
+  const remainingEl = document.getElementById('stRemainingVal');
+  const err = document.getElementById('stError');
+  const btn = document.getElementById('stSaveBtn');
+  const itemsNote = document.getElementById('stItemsNote');
+  document.getElementById('stCoveredVal').textContent = '₹' + Math.round(covered);
+  // Items ki value akele hi pending se zyada ho gayi — cash daalne se pehle hi bata do,
+  // taaki manually galat cash amount na daala jaaye (jaisa pehle confusion ho raha tha).
+  if(itemsNote){
+    if(itemsTotal - pending > 0.5 && !isReceived){
+      itemsNote.innerHTML = '⚠️ Item value (₹'+Math.round(itemsTotal)+') hi Pending Amount (₹'+Math.round(pending)+') se zyada hai — neeche "Cash Liya Gaya" tick karke customer se wapas liya gaya bacha amount (₹'+Math.round(itemsTotal-pending)+') bharo.';
+      itemsNote.style.color = 'var(--danger)';
+    } else {
+      itemsNote.innerHTML = '';
+      itemsNote.style.color = '';
+    }
+  }
+  if(remaining < -0.5){
+    // Overpaid — pending amount se zyada value daal di, submit mat hone do
+    remainingEl.textContent = '₹' + Math.round(Math.abs(remaining)) + ' zyada';
+    diffBox.classList.remove('zero');
+    diffBox.style.borderColor = 'var(--danger)';
+    err.textContent = 'Total (₹'+Math.round(covered)+') Pending Amount (₹'+Math.round(pending)+') se zyada hai — value kam karo';
+    if(btn) btn.disabled = true;
+  } else {
+    remainingEl.textContent = '₹' + Math.round(Math.max(0, remaining));
+    diffBox.classList.toggle('zero', remaining <= 0.5);
+    diffBox.style.borderColor = '';
+    err.textContent = '';
+    if(btn) btn.disabled = false;
+  }
+  return { itemsTotal, cash, covered, remaining, pending };
+}
+// Manual galti se bachne ke liye — items ki value ke baad jo bhi asli baaki bacha hai,
+// wahi exact amount Cash field mein khud bhar deta hai (0 se neeche kabhi nahi jaata).
+function autoFillSettleCash(){
+  if(!settleCurrentCustomer) return;
+  const itemsTotal = settleItemRows.reduce((s,r)=>s+(parseFloat(r.value)||0),0);
+  const pending = settleCurrentCustomer.pendingAmount;
+  const cashReceivedBox = document.getElementById('stCashReceived');
+  if(itemsTotal - pending > 0.5){
+    // Item ki value pending se zyada hai — bacha hua amount customer cash mein WAPAS de raha hai.
+    cashReceivedBox.checked = true;
+    document.getElementById('stCash').value = itemsTotal - pending;
+  } else {
+    cashReceivedBox.checked = false;
+    document.getElementById('stCash').value = Math.max(0, pending - itemsTotal);
+  }
+  recalcSettleDiff();
+}
+function submitSettle(){
+  if(!settleCurrentCustomer) return;
+  const err = document.getElementById('stError'); err.textContent = '';
+  const calc = recalcSettleDiff();
+  if(calc && calc.remaining < -0.5) return; // error already shown, overpaid
+  const itemsGiven = settleItemRows.filter(r=>r.name && parseFloat(r.value)>0).map(r=>({ name:r.name, value: parseFloat(r.value) }));
+  const rawCash = parseFloat(document.getElementById('stCash').value) || 0;
+  const isReceived = document.getElementById('stCashReceived').checked;
+  const cash = isReceived ? -rawCash : rawCash;
+  let note = document.getElementById('stNote').value.trim();
+  if(isReceived && rawCash>0){
+    note = (note ? note + ' · ' : '') + '₹'+Math.round(rawCash)+' cash customer se wapas liya gaya';
+  }
+  if(!itemsGiven.length && cash===0){ err.textContent = 'Kam se kam ek item ki value ya cash amount daalo'; return; }
+  const btn = document.getElementById('stSaveBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  google.script.run.withSuccessHandler(res=>{
+    btn.innerHTML = 'Clear Karo';
+    if(res.success){
+      toast('₹'+Math.round((itemsGiven.reduce((s,i)=>s+i.value,0))+cash)+' clear ho gaya!', 'success');
+      closeSettle();
+      loadLookupDetail(settleCurrentCustomer.code);
+      loadFranchiseDashboard();
+    } else err.textContent = res.message || 'Error aaya';
+  }).withFailureHandler(e=>{ btn.innerHTML = 'Clear Karo'; err.textContent = 'Error: ' + e.message; })
+  .addSettlement(myFranchiseCode, settleCurrentCustomer.code, itemsGiven, cash, note, myFranchiseName || 'franchise');
+}
+/* ---- All Records ---- */
+function loadRecords(){
+  document.getElementById('recordsTableWrap').innerHTML = 'Loading...';
+  google.script.run.withSuccessHandler(txns=>{ allTxnsCache = txns; renderRecordsTable(); }).getAllTransactions(myFranchiseCode);
+}
+function renderRecordsTable(){
+  const filter = (document.getElementById('recordsFilter').value || '').toLowerCase();
+  const filtered = allTxnsCache.filter(t=>
+    !filter || t.customerName.toLowerCase().includes(filter) || t.customerCode.toLowerCase().includes(filter) || (t.items||'').toLowerCase().includes(filter)
+  );
+  let html = buildTable(['Date','Code','Customer','Kg','Rate','₹','Items','Photo','Actions'], filtered.map(t=>{
+    const rid = regData(t);
+    const codeSafe = String(t.customerCode).replace(/'/g,"\\'");
+    const actions =
+      '<div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">' +
+        '<button class="btn btn-outline btn-sm" onclick="openInvoiceById(\''+rid+'\')">🧾 Bill</button>' +
+        '<button class="btn btn-outline btn-sm" onclick="openEditBillById(\''+rid+'\')">✏️ Edit</button>' +
+        '<button class="btn btn-danger btn-sm" onclick="confirmDeleteBillById(\''+rid+'\')">🗑️ Delete</button>' +
+        '<button class="btn btn-outline btn-sm" onclick="openEditCustomerByCode(\''+codeSafe+'\')">👤 Customer</button>' +
+      '</div>';
+    return [formatDate(t.date), '<span class="code-pill">'+t.customerCode+'</span>', t.customerName, t.weight, '₹'+t.rate, '₹'+t.amount, t.items,
+    t.photo?'<a class="link-a" href="'+t.photo+'" target="_blank">Dekho</a>':'—', actions];
+  }));
+  if(filtered.length===0) html = '<div style="color:var(--grey);">Koi record nahi mila.</div>';
+  document.getElementById('recordsTableWrap').innerHTML = html;
+}
+/* ---- Manage Items (franchise) ---- */
+function loadManageItems(){
+  google.script.run.withSuccessHandler(items=>{
+    allItems = items;
+    document.getElementById('manageItemsChips').innerHTML = items.map(i=>'<div class="chip">'+i+'</div>').join('');
+    renderSettleItemsDatalist();
+  }).getItemsList();
+}
+function addItemFromManage(){
+  const val = document.getElementById('manageNewItem').value.trim(); if(!val) return;
+  google.script.run.withSuccessHandler(res=>{
+    if(res.success){ document.getElementById('manageNewItem').value=''; loadManageItems(); toast('Item add ho gaya', 'success'); }
+    else toast(res.message, 'error');
+  }).addItem(val);
+}
+/* Page load hote hi purana session (agar hai) turant restore karo — sabse aakhri mein
+   call karo taaki upar ki sabhi functions pehle se defined ho chuki hon. */
+trySessionRestore();
+</script>
+</body>
+</html>
