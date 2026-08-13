@@ -987,8 +987,14 @@ const COMPANY = {
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ fn: fnName, args: args })
     })
-      .then(r => r.json())
-      .then(data => {
+      .then(r => r.text())
+      .then(text => {
+        let data;
+        try { data = JSON.parse(text); }
+        catch(parseErr){
+          // Server ne JSON ki jagah HTML/error page bheja — aksar bade photo/timeout ki wajah se.
+          throw new Error('Server se sahi response nahi mila (shayad photo bahut badi hai ya connection slow hai) — dobara try karo.');
+        }
         if (data && data.__error){ if (onFailure) onFailure({ message: data.__error }); }
         else if (onSuccess) onSuccess(data);
       })
@@ -1634,6 +1640,32 @@ function renderAdminHomepageItemsList(items){
   }).join('');
 }
 // File ko base64 mein padhta hai taaki google.script.run ko bheja ja sake (Apps Script FormData accept nahi karta).
+// Photo ko upload se pehle hi chhota (resize + compress) kar deta hai — camera se li gayi
+// photo aksar 3-5 MB ki hoti hai jisse save karna slow ho jaata hai aur kabhi Apps Script
+// timeout hoke HTML error page bhej deta hai (JSON parse error). Chhoti photo se ye dono
+// theek ho jaate hain.
+function compressImageFile(file, maxDim, quality, cb){
+  const reader = new FileReader();
+  reader.onload = function(evt){
+    const img = new Image();
+    img.onload = function(){
+      let w = img.width, h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w >= h){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = function(){ cb(evt.target.result); }; // resize fail ho to original hi bhej do
+    img.src = evt.target.result;
+  };
+  reader.onerror = function(){ cb(null); };
+  reader.readAsDataURL(file);
+}
 function readFileAsDataUrl(file, cb){
   const reader = new FileReader();
   reader.onload = ev => cb(ev.target.result);
@@ -1642,8 +1674,9 @@ function readFileAsDataUrl(file, cb){
 function onHeroFileSelected(e){
   const file = e.target.files[0]; if(!file) return;
   const err = document.getElementById('awHeroError'); err.textContent = '';
-  readFileAsDataUrl(file, dataUrl=>{
-    uploadHeroImage(dataUrl, file.type);
+  compressImageFile(file, 1920, 0.75, dataUrl=>{
+    if(!dataUrl){ err.textContent = 'Photo load nahi ho payi, dobara try karo'; return; }
+    uploadHeroImage(dataUrl, 'image/jpeg');
   });
 }
 function uploadHeroImage(dataUrl, mimeType){
@@ -1680,7 +1713,8 @@ function addHomepageItem(){
   const err = document.getElementById('awItemError'); err.textContent = '';
   if(!name){ err.textContent = 'Item ka naam bharo'; return; }
   if(!file){ err.textContent = 'Item ki photo choose karo'; return; }
-  readFileAsDataUrl(file, dataUrl=>{
+  compressImageFile(file, 900, 0.75, dataUrl=>{
+    if(!dataUrl){ err.textContent = 'Photo load nahi ho payi, dobara try karo'; return; }
     const base64 = dataUrl.split(',')[1];
     google.script.run.withSuccessHandler(res=>{
       if(res.success){
@@ -1691,7 +1725,7 @@ function addHomepageItem(){
         toast('Item add ho gaya, homepage par dikhne lagega', 'success');
       } else err.textContent = res.message || 'Error aaya';
     }).withFailureHandler(e=>{ err.textContent = 'Error: ' + e.message; })
-    .saveHomepageItem(name, base64, file.type);
+    .saveHomepageItem(name, base64, 'image/jpeg');
   });
 }
 function deleteHomepageItemAdmin(rid){
@@ -1872,16 +1906,16 @@ function calcAmount(){
 }
 function onPhotoSelected(e){
   const file = e.target.files[0]; if(!file) return;
-  photoMime = file.type;
-  const reader = new FileReader();
-  reader.onload = function(evt){
-    photoBase64 = evt.target.result.split(',')[1];
+  photoMime = 'image/jpeg';
+  document.getElementById('photoPreviewWrap').innerHTML = '<div style="text-align:center; color:var(--grey); padding:14px; font-size:13px;">⏳ Photo taiyar ho rahi hai...</div>';
+  compressImageFile(file, 1280, 0.7, function(dataUrl){
+    if(!dataUrl){ toast('Photo load nahi ho payi, dobara try karo', 'error'); document.getElementById('photoPreviewWrap').innerHTML = ''; return; }
+    photoBase64 = dataUrl.split(',')[1];
     document.getElementById('cameraBtn').classList.add('has-file');
     document.getElementById('galleryBtn').classList.add('has-file');
     document.getElementById('photoPreviewWrap').innerHTML =
-      '<div class="photo-preview-card"><img src="'+evt.target.result+'"><div><button type="button" class="photo-remove-btn" onclick="removeSelectedPhoto()">✕ Photo hatao</button></div></div>';
-  };
-  reader.readAsDataURL(file);
+      '<div class="photo-preview-card"><img src="'+dataUrl+'"><div><button type="button" class="photo-remove-btn" onclick="removeSelectedPhoto()">✕ Photo hatao</button></div></div>';
+  });
 }
 function removeSelectedPhoto(){
   photoBase64 = null; photoMime = null;
