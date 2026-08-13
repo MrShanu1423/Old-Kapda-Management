@@ -121,15 +121,6 @@
     animation:orbit 6s ease-in-out infinite; animation-delay:2s; z-index:3; max-width:230px;
   }
   @keyframes orbit{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-12px) rotate(-2deg); } }
-  .hero-stats{
-    position:relative; z-index:3; display:flex; gap:0; margin-top:38px; flex-wrap:wrap;
-    background:rgba(255,255,255,0.85); backdrop-filter:blur(10px); border-radius:18px; padding:18px 22px;
-    box-shadow:0 10px 26px rgba(46,29,20,0.1); width:fit-content; max-width:100%;
-  }
-  .hero-stats div{ padding:0 22px; border-right:1px solid rgba(46,29,20,0.1); }
-  .hero-stats div:last-child{ border-right:none; }
-  .hero-stats .n{ font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--text); }
-  .hero-stats .l{ font-size:11px; color:var(--grey); text-transform:uppercase; letter-spacing:.4px; }
   .scroll-cue{ position:absolute; left:50%; transform:translateX(-50%); bottom:14px; z-index:3; text-align:center; color:#fff; font-size:12px; text-shadow:0 2px 6px rgba(0,0,0,0.35); }
   .scroll-cue .chevron{ display:inline-block; animation:bounce 1.8s ease-in-out infinite; margin-top:4px; }
   @keyframes bounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
@@ -253,8 +244,6 @@
   @media (max-width:900px){
     .steps-row{ grid-template-columns:1fr; }
     .float-item, .float-badge{ display:none; }
-    .hero-stats{ width:100%; padding:14px 10px; }
-    .hero-stats div{ padding:0 10px; flex:1; }
     .hero-full{ display:flex; flex-direction:column; min-height:0; background:var(--bg); }
     .hero-media{ position:relative; inset:auto; width:100%; aspect-ratio:3/2; background:#F6D5AC; }
     .hero-media img{ object-fit:cover; object-position:center 42%; }
@@ -436,7 +425,6 @@
       <div class="nav-menu">
         <a href="#landingScreen" class="active-link" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</a>
         <a href="#itemsSection">What We Accept</a>
-        <a href="#impactStats">Impact</a>
         <a href="javascript:void(0)" onclick="openAbout()">About Us</a>
         <a href="#contactSection">Contact</a>
       </div>
@@ -444,20 +432,15 @@
     </div>
   </div>
   <div class="hero-full">
-    <div class="hero-media"><img id="heroBgImg" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110705/dsadasddasdasdsa_vo5ivh.jpg" alt="Old Kapda courtyard"></div>
+    <div class="hero-media" id="heroMediaWrap"><img id="heroBgImg" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786110705/dsadasddasdasdsa_vo5ivh.jpg" alt="Old Kapda courtyard"></div>
     <div class="hero-inner">
       <div class="hero-text">
         <div class="hero-eyebrow"><span class="dot"></span> Delhi ki apni recycling dukaan</div>
         <h1>Purane kapdon ke badle,<br><em>Handloom Items<svg viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2 10 Q55 2 110 8 T218 6" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round"/></svg></em></h1>
-        <p class="lead">Apni purani dari, chadar, kapde tolwao aur turant blanket, carpet, paydaan jaisa naye Handloom Items le jao. Bill hamesha WhatsApp par turant mil jaata hai.</p>
+        <p class="lead">Hum Purane used Kapde Lete hai Uske Badle Hadloom ka Samaan Dete Hai Jaise: Dari, Badsheet, Carpet, Doorment, Towel, Asan, Khad.</p>
         <div class="hero-actions">
           <button class="btn-hero primary" onclick="goTo('role')">Shuru Karo →</button>
           <button class="btn-hero ghost" onclick="document.getElementById('itemsSection').scrollIntoView({behavior:'smooth'})">Kya Milta Hai Dekho</button>
-        </div>
-        <div class="hero-stats" id="impactStats">
-          <div><div class="n" id="landStatCustomers">–</div><div class="l">Franchises</div></div>
-          <div><div class="n" id="landStatWeight">–</div><div class="l">Kg Kapda Recycled</div></div>
-          <div><div class="n" id="landStatTxns">–</div><div class="l">Total Exchanges</div></div>
         </div>
       </div>
     </div>
@@ -475,7 +458,16 @@
       <p>List badhti rehti hai — dukaan pe naya saman aata rehta hai.</p>
     </div>
     <div id="itemsShowcaseWrap">
-      <div class="items-fallback-text">We Purchased all Old/ Used Clothes per Kg Basis. Against the Old Cloth we gives Handloom Item Like: Dari, Bedsheet, Carpet, Dormet, Asan, Khaddar Etc..</div>
+      <div class="items-showcase">
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/asan_zv98le.jpg" alt="Asan"><div class="it">Asan</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Dari_nhlkhz.jpg" alt="Dari"><div class="it">Dari</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/runner_yimlql.jpg" alt="Runner"><div class="it">Runner</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Carpet_hekz9t.jpg" alt="Carpet"><div class="it">Carpet</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Doormet_fqfxq7.jpg" alt="Doormat"><div class="it">Doormat</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557347/khad_b8eyqt.jpg" alt="Khad"><div class="it">Khad</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557347/Towel_rgnmlq.jpg" alt="Towel"><div class="it">Towel</div></div>
+        <div class="item-card"><img class="item-photo" src="https://res.cloudinary.com/dfjegeiip/image/upload/v1786557348/Bedsheet_xgf6w9.jpg" alt="Bedsheet"><div class="it">Bedsheet</div></div>
+      </div>
     </div>
   </div>
   <div class="section" id="aboutTeaser">
@@ -484,15 +476,24 @@
       <div class="about-teaser-text">
         <div class="section-eyebrow">About Us</div>
         <h2>Giving Old Clothes a New Purpose</h2>
-        <p>Hamara mission, vision, business hours aur poori kahani jaano — tap karo poora About Us page kholne ke liye.</p>
+        <p>Swacchh Delhi, Swacchh Bharat ke mission ke saath — hamara vision, business hours aur poori kahani jaano, tap karo poora About Us page kholne ke liye.</p>
       </div>
       <div class="about-teaser-arrow">→</div>
     </div>
   </div>
   <div class="section" id="joinSection">
-    <div class="cta-band">
-      <div><h3>Franchise ya Staff ho?</h3><p>Apne diye gaye login se andar jaao aur apna record manage karo.</p></div>
-      <button class="btn-hero" onclick="goTo('role')">Login →</button>
+    <div class="section-head">
+      <div class="section-eyebrow">Visit Us</div>
+      <h2>Humse Milo</h2>
+    </div>
+    <div class="about-grid-3 about-visit">
+      <div class="about-visit-card"><div class="about-box-icon">📍</div><h4>Address</h4><p>D 919, Mangol Puri, Delhi 83, Opp. Bapu Park, Near Police Station</p></div>
+      <div class="about-visit-card"><div class="about-box-icon">🕒</div><h4>Business Hours</h4><p>11:00 AM – 7:00 PM</p></div>
+      <div class="about-visit-card"><div class="about-box-icon">📅</div><h4>Weekly Off</h4><p>Thursday (वीरवार) Shop Closed</p></div>
+    </div>
+    <div style="text-align:center; margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn-hero primary" style="text-decoration:none;" href="https://wa.me/918076194711" target="_blank">💬 WhatsApp Par Baat Karo</a>
+      <button class="btn-hero ghost" onclick="goTo('role')">Franchise/Staff Login →</button>
     </div>
   </div>
   <div class="landing-footer" id="contactSection">Old Kapda · Delhi · पुराने कपड़ों के बदले Handloom Items</div>
@@ -504,6 +505,7 @@
     <button class="about-close" onclick="closeAbout()">✕</button>
     <div class="about-hero">
       <div class="section-eyebrow" style="color:#fff; opacity:.9;">About Us</div>
+      <div class="hero-eyebrow" style="margin-bottom:14px;">🇮🇳 Swacchh Delhi, Swacchh Bharat</div>
       <h1>Giving Old Clothes a New Purpose</h1>
       <p>We make it easy to exchange your old clothes for useful handloom items through a simple, fair, and transparent process. Instead of letting reusable textiles go to waste, we help give them a second life while providing practical items for your home.</p>
     </div>
@@ -531,9 +533,9 @@
       </div>
       <h3 class="about-h3">Visit Us</h3>
       <div class="about-grid-3 about-visit">
-        <div class="about-visit-card"><div class="about-box-icon">📍</div><h4>Address</h4><p>D-Block, Mangolpuri, Near Police Station, Opposite Bapu Park</p></div>
+        <div class="about-visit-card"><div class="about-box-icon">📍</div><h4>Address</h4><p>D 919, Mangol Puri, Delhi 83, Opp. Bapu Park, Near Police Station</p></div>
         <div class="about-visit-card"><div class="about-box-icon">🕒</div><h4>Business Hours</h4><p>11:00 AM – 7:00 PM</p></div>
-        <div class="about-visit-card"><div class="about-box-icon">📅</div><h4>Weekly Off</h4><p>Closed Every Thursday</p></div>
+        <div class="about-visit-card"><div class="about-box-icon">📅</div><h4>Weekly Off</h4><p>Thursday (वीरवार) Shop Closed</p></div>
       </div>
       <div class="about-footer-tag">Old Clothes. New Purpose. Better Tomorrow. ♻️</div>
     </div>
@@ -967,7 +969,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyKNHjbMf8IHnR-KFPnrMVk
 const COMPANY = {
   name: 'Old Kapda',
   tagline: 'पुराने कपड़ों के बदले Handloom Items',
-  address: 'D-Block, Mangolpuri, Near Police Station, Opposite Bapu Park, Delhi',
+  address: 'D 919, Mangol Puri, Delhi 83, Opp. Bapu Park, Near Police Station',
+  whatsapp: '918076194711',
   logo: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786110772/ChatGPT_Image_Aug_7_2026_07_26_09_PM_uwnpeb.png'
 };
 /* ============================= google.script.run SHIM ============================= */
@@ -1006,52 +1009,41 @@ const COMPANY = {
   window.google.script = window.google.script || {};
   Object.defineProperty(window.google.script, 'run', { get(){ return makeRunner(); } });
 })();
-/* ============================= LANDING PAGE STATS ============================= */
-function animateCount(el, target, suffix){
-  suffix = suffix || '';
-  const startTime = performance.now();
-  function step(now){
-    const progress = Math.min((now - startTime) / 900, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(target * eased).toLocaleString('en-IN') + suffix;
-    if(progress < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-(function(){
-  const elCust = document.getElementById('landStatCustomers');
-  const elWeight = document.getElementById('landStatWeight');
-  const elTxns = document.getElementById('landStatTxns');
-  const demo = { franchises: 6, totalWeight: 1240, transactions: 340 };
-  animateCount(elCust, demo.franchises);
-  animateCount(elWeight, demo.totalWeight, ' kg');
-  animateCount(elTxns, demo.transactions);
-  google.script.run.withSuccessHandler(stats=>{
-    animateCount(elCust, Number(stats.franchises) || 0);
-    animateCount(elWeight, Number(stats.totalWeight) || 0, ' kg');
-    animateCount(elTxns, Number(stats.transactions) || 0);
-  }).withFailureHandler(()=>{}).getAdminDashboardStats();
-})();
 /* ============================= HOMEPAGE WEBSITE SETTINGS (background photo + items) =============================
    Backend se current background photo aur "Kya Milta Hai" items load karte hain. Agar backend mein
    naye functions (getSiteSettings waghera) abhi tak deploy nahi hue, to withFailureHandler chup-chaap
-   default (hardcoded photo + text) hi dikha dega — kuch tootega nahi. */
+   default (hardcoded items) hi dikha dega — kuch tootega nahi. */
 const DEFAULT_HERO_URL = 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786110705/dsadasddasdasdsa_vo5ivh.jpg';
+const DEFAULT_HOMEPAGE_ITEMS = [
+  { name: 'Asan', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/asan_zv98le.jpg' },
+  { name: 'Dari', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Dari_nhlkhz.jpg' },
+  { name: 'Runner', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/runner_yimlql.jpg' },
+  { name: 'Carpet', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Carpet_hekz9t.jpg' },
+  { name: 'Doormat', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557346/Doormet_fqfxq7.jpg' },
+  { name: 'Khad', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557347/khad_b8eyqt.jpg' },
+  { name: 'Towel', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557347/Towel_rgnmlq.jpg' },
+  { name: 'Bedsheet', url: 'https://res.cloudinary.com/dfjegeiip/image/upload/v1786557348/Bedsheet_xgf6w9.jpg' }
+];
 function renderHomepageItems(items){
   const wrap = document.getElementById('itemsShowcaseWrap');
   if(!wrap) return;
-  if(!items || !items.length){
-    wrap.innerHTML = '<div class="items-fallback-text">We Purchased all Old/ Used Clothes per Kg Basis. Against the Old Cloth we gives Handloom Item Like: Dari, Bedsheet, Carpet, Dormet, Asan, Khaddar Etc..</div>';
-    return;
-  }
-  wrap.innerHTML = '<div class="items-showcase">' + items.map(i=>
+  const list = (items && items.length) ? items : DEFAULT_HOMEPAGE_ITEMS;
+  wrap.innerHTML = '<div class="items-showcase">' + list.map(i=>
     '<div class="item-card"><img class="item-photo" src="'+i.url+'" alt="'+(i.name||'').replace(/"/g,'&quot;')+'"><div class="it">'+(i.name||'')+'</div></div>'
   ).join('') + '</div>';
 }
 (function(){
+  renderHomepageItems(DEFAULT_HOMEPAGE_ITEMS);
   google.script.run.withSuccessHandler(settings=>{
-    if(settings && settings.heroImageUrl){ const el = document.getElementById('heroBgImg'); if(el) el.src = settings.heroImageUrl; }
-    renderHomepageItems(settings ? settings.homepageItems : []);
+    if(settings && settings.heroImageUrl){
+      const el = document.getElementById('heroBgImg');
+      const wrap = document.getElementById('heroMediaWrap');
+      if(el) el.src = settings.heroImageUrl;
+      if(wrap) wrap.classList.remove('hidden');
+    }
+    if(settings && settings.homepageItems && settings.homepageItems.length){
+      renderHomepageItems(settings.homepageItems);
+    }
   }).withFailureHandler(()=>{}).getSiteSettings();
 })();
 /* ============================= STATE ============================= */
@@ -1417,7 +1409,6 @@ function loadAdminDashboard(){
     document.getElementById('aPendingVal').textContent = '₹' + Math.round(stats.totalPending || 0);
     document.getElementById('aSettledSub').textContent = 'Ab tak total ₹' + Math.round(stats.totalSettled || 0) + ' clear ho chuka hai';
     document.getElementById('aPendingCard').classList.toggle('is-clear', (stats.totalPending||0) <= 0);
-
     const wrap = document.getElementById('aFranchiseTableWrap');
     if(!stats.perFranchise || !stats.perFranchise.length){
       wrap.innerHTML = '<div style="color:var(--grey);">Abhi koi franchise nahi hai — "Manage Franchises" se banao.</div>';
@@ -1624,12 +1615,13 @@ function addItemFromAdmin(){
 }
 /* ---- Admin: Website (homepage background photo + "Kya Milta Hai" items) ---- */
 function loadAdminWebsiteSettings(){
-  document.getElementById('awHeroPreview').src = document.getElementById('heroBgImg').src || DEFAULT_HERO_URL;
+  const currentSrc = document.getElementById('heroBgImg').src || DEFAULT_HERO_URL;
+  document.getElementById('awHeroPreview').src = currentSrc;
   const listWrap = document.getElementById('awItemsListWrap');
   listWrap.innerHTML = 'Loading...';
   google.script.run.withSuccessHandler(settings=>{
     document.getElementById('awHeroPreview').src = (settings && settings.heroImageUrl) || DEFAULT_HERO_URL;
-    renderAdminHomepageItemsList((settings && settings.homepageItems) || []);
+    renderAdminHomepageItemsList((settings && settings.homepageItems && settings.homepageItems.length) ? settings.homepageItems : DEFAULT_HOMEPAGE_ITEMS);
   }).withFailureHandler(()=>{ listWrap.innerHTML = '<div style="color:var(--grey);">Load nahi ho paaya — backend mein ye naye functions abhi add nahi hue lagte.</div>'; }).getSiteSettings();
 }
 function renderAdminHomepageItemsList(items){
@@ -1638,7 +1630,7 @@ function renderAdminHomepageItemsList(items){
   wrap.innerHTML = items.map(i=>{
     const rid = regData(i);
     return '<div class="aw-item-row"><img src="'+i.url+'" alt=""><div class="awi-name">'+(i.name||'')+'</div>'+
-      '<button class="awi-remove" onclick="deleteHomepageItemAdmin(\''+rid+'\')">✕</button></div>';
+      (i.id ? '<button class="awi-remove" onclick="deleteHomepageItemAdmin(\''+rid+'\')">✕</button>' : '') + '</div>';
   }).join('');
 }
 // File ko base64 mein padhta hai taaki google.script.run ko bheja ja sake (Apps Script FormData accept nahi karta).
@@ -1651,16 +1643,7 @@ function onHeroFileSelected(e){
   const file = e.target.files[0]; if(!file) return;
   const err = document.getElementById('awHeroError'); err.textContent = '';
   readFileAsDataUrl(file, dataUrl=>{
-    const currentImg = document.getElementById('heroBgImg');
-    const targetW = currentImg.naturalWidth, targetH = currentImg.naturalHeight;
-    const check = new Image();
-    check.onload = function(){
-      if(targetW && targetH && (check.naturalWidth !== targetW || check.naturalHeight !== targetH)){
-        alert('Suggestion: current background photo ka size '+targetW+' x '+targetH+' px hai, aapki photo '+check.naturalWidth+' x '+check.naturalHeight+' px hai. Best dikhne ke liye same size rakhna behtar hai — lekin ye photo ab bhi upload ho jaayegi.');
-      }
-      uploadHeroImage(dataUrl, file.type);
-    };
-    check.src = dataUrl;
+    uploadHeroImage(dataUrl, file.type);
   });
 }
 function uploadHeroImage(dataUrl, mimeType){
@@ -1673,6 +1656,7 @@ function uploadHeroImage(dataUrl, mimeType){
     if(res.success){
       document.getElementById('awHeroPreview').src = res.url;
       document.getElementById('heroBgImg').src = res.url;
+      document.getElementById('heroMediaWrap').classList.remove('hidden');
       toast('Background photo hamesha ke liye save ho gayi!', 'success');
     } else {
       document.getElementById('awHeroError').textContent = res.message || 'Error aaya';
@@ -1686,6 +1670,7 @@ function resetHeroImage(){
     const url = (res && res.url) || DEFAULT_HERO_URL;
     document.getElementById('awHeroPreview').src = url;
     document.getElementById('heroBgImg').src = url;
+    document.getElementById('heroMediaWrap').classList.remove('hidden');
     toast('Default background wapas laga di gayi', 'success');
   }).withFailureHandler(e=>{ toast('Error: ' + e.message, 'error'); }).resetHeroImage();
 }
@@ -1714,7 +1699,7 @@ function deleteHomepageItemAdmin(rid){
   if(!confirm('"'+item.name+'" item hatana hai?')) return;
   google.script.run.withSuccessHandler(res=>{
     if(res.success){
-      renderAdminHomepageItemsList(res.items || []);
+      renderAdminHomepageItemsList((res.items && res.items.length) ? res.items : DEFAULT_HOMEPAGE_ITEMS);
       renderHomepageItems(res.items || []);
       toast('Item hata diya gaya', 'success');
     } else toast(res.message || 'Error aaya', 'error');
