@@ -1933,10 +1933,14 @@ function submitEntry(){
   if(!weight || weight<=0){ toast('Weight sahi se daalo', 'error'); return; }
   const rate = parseFloat(document.getElementById('entryRate').value) || 5;
   const btn = document.getElementById('submitEntryBtn'); btn.innerHTML = '<span class="spinner"></span> Saving...';
+  // Photo ko is main payload mein nahi bhejte — entry pehle turant save hoti hai,
+  // photo alag se background mein jaati hai (neeche dekho), taaki save fast rahe.
+  const pendingPhotoBase64 = photoBase64;
+  const pendingPhotoMime = photoMime;
   const payload = {
     customerName: custName, customerPhone: custPhone, customerAddress: custAddress,
     weight: weight, rate: rate, items: selectedItems,
-    photoBase64: photoBase64, photoMime: photoMime, enteredBy: myFranchiseName || 'franchise'
+    enteredBy: myFranchiseName || 'franchise'
   };
   google.script.run.withSuccessHandler(res=>{
     btn.innerHTML = 'Entry Save Karo';
@@ -1948,6 +1952,13 @@ function submitEntry(){
         customerAddress: res.customerAddress || custAddress,
         weight: weight, rate: rate, amount: res.amount, items: selectedItems.join(', ')
       };
+      // Photo abhi bhi ho to background mein Drive par bhej do — isse UI kabhi wait nahi karta,
+      // aur photo fail bhi ho jaaye to entry pehle hi safe save ho chuki hoti hai.
+      if(pendingPhotoBase64){
+        google.script.run.withSuccessHandler(()=>{}).withFailureHandler(()=>{
+          toast('Entry save ho gayi, lekin photo attach nahi ho payi — records mein baad mein try karo', 'error');
+        }).attachTransactionPhoto(myFranchiseCode, res.txnId, pendingPhotoBase64, pendingPhotoMime || 'image/jpeg');
+      }
       selectedItems = []; removeSelectedPhoto();
       document.getElementById('entryCustName').value = ''; document.getElementById('entryCustPhone').value = '';
       document.getElementById('entryCustAddress').value = ''; document.getElementById('custMatchBox').innerHTML = '';
